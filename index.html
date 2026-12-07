@@ -1,25 +1,190 @@
-<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EDUCLIMATE ALBANIA V04A</title><style>
-*{box-sizing:border-box}body{margin:0;background:#081a30;color:#e8f5ff;font:16px Arial,sans-serif}header,nav,main{text-align:center;padding:14px}header{background:#10283f}h1{color:#72d7ff;margin:0}button,a,select{background:#174466;color:white;border:1px solid #365b76;border-radius:8px;padding:11px;margin:4px;text-decoration:none;cursor:pointer;font:inherit}button.active{background:#286c90;border-color:#72d7ff}main{max-width:1150px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile,.chartbox{background:#10283f;border-radius:12px;padding:12px;margin-bottom:12px}.tile svg{width:100%;max-width:190px;display:block;margin:auto}.tile{cursor:pointer}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #294359;white-space:nowrap}small{color:#a8c3d8}canvas{width:100%;height:320px;display:block;touch-action:pan-y}footer{text-align:center;padding:20px;color:#a8c3d8}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}canvas{height:280px}}@media print{nav,button,select,footer{display:none}body,header,.tile,.chartbox{color:black;background:white}small{color:#333}}
-#table{max-height:65vh}#table th{position:sticky;top:0;background:#174466;z-index:1}@page{size:A4;margin:15mm}@media print{header #stations,header #status,header #stationTitle,label{display:none}#summary{overflow:visible}td,th{white-space:normal;border-color:#aaa}main{max-width:none}h1{color:#16476b}}
-</style></head><body><header><h1>EDUCLIMATE ALBANIA</h1><p>Rrjeti Kombëtar i Stacioneve Meteorologjike K–12</p><div id="stations"></div><h2 id="stationTitle"></h2><p id="status" role="status">Duke pritur të dhënat...</p></header><nav id="nav"></nav><main><section id="panel"><div class="grid" id="gauges"></div><small>Rifreskim çdo 60 sekonda · Ora e Shqipërisë · Presioni i matur në vend, jo i reduktuar në nivelin e detit. Reshjet sot: nga mesnata; — kur referenca mungon. Grafikët e reshjeve tregojnë vetëm reshjet e periudhës së zgjedhur.</small></section><section id="graphs" hidden><div id="periods"></div><select id="parameter" onchange="draw()"></select><div class="chartbox"><div id="stats"></div><canvas id="chart" aria-label="Grafiku meteorologjik"></canvas><small id="point">Prek ose kliko grafikun për vlerën dhe kohën.</small></div></section><section id="archive" hidden><div id="archivePeriods"></div><label>Regjistrime për faqe <select id="pageSize" onchange="pageNo=0;renderArchive()"><option>25</option><option>50</option><option selected>100</option></select></label><p id="archiveInfo"></p><button onclick="downloadCSV()">Shkarko CSV</button><button onclick="page(-1)">Më parë</button><button onclick="page(1)">Më pas</button><div class="scroll" id="table"></div></section><section id="compare" hidden><h2>Krahasimi ndërmjet qyteteve</h2><div class="scroll" id="comparison"></div><p>Stacionet e planifikuara nuk kanë ende kanale të konfiguruara.</p></section><section id="report" hidden><h2>Raporti meteorologjik</h2><label>Periudha <select id="reportHours" onchange="report()"><option value="24">24H</option><option value="168">7D</option></select></label><button onclick="window.print()">Printo / Ruaj PDF</button><div class="scroll" id="summary"></div></section></main><footer>LRE – Laboratori Rinor i Elektronikës · PUBLIC V04C<br><small>Matje edukative · Paneli: reshjet sot. Arkivi dhe CSV: numëruesi kumulativ. Reshje të simuluara gjatë provave: 06.12.2026 – 7.00 mm; 07.12.2026 – 1.05 mm.</small></footer><script>
-var stations=[['AL-00','TIRANË – LRE',3590683],['AL-01','PESHKOPI',null],['AL-02','VLORË',null],['AL-03','KORÇË',null]],fields=[['field1','Temperatura','°C',-20,50,'#ffad55',1],['field2','Lagështia','%',0,100,'#46caff',0],['field7','Presioni','hPa',950,1050,'#48dfb2',2],['field3','Shpejtësia e erës','km/h',0,80,'#46caff',1],['field6','Rafalja maksimale','km/h',0,100,'#ffad55',1],['field4','Drejtimi i erës','°',0,360,'#ff695f',1],['field5','Reshjet kumulative','mm',0,50,'#4da6ff',2]],tabs=[['panel','PANELI'],['graphs','GRAFIKËT'],['archive','ARKIVI'],['compare','KRAHASIMI'],['report','RAPORTI']],periods=[['LIVE',10/60],['1H',1],['SOT',0],['24H',24],['7D',168]],selected=0,view='panel',hours=24,archiveHours=24,rows=[],cache=[],pageNo=0,busy=false,error='',chosen=null;var $=function(x){return document.getElementById(x)},num=function(v){return v===null||v===undefined||String(v).trim()===''?NaN:Number(v)},valid=function(v){return isFinite(v)},fmt=function(v,f){return valid(num(v))?num(v).toFixed(f[6]):'—'},date=function(t){return new Date(t).toLocaleString('sq-AL',{timeZone:'Europe/Tirane',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})},time=function(t,h){return new Date(t).toLocaleString('sq-AL',h>24?{timeZone:'Europe/Tirane',day:'2-digit',month:'2-digit'}:{timeZone:'Europe/Tirane',hour:'2-digit',minute:'2-digit',hour12:false})};function compass(v){return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((v%360)+360)%360/22.5)%16]}
-var dayFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit'});
-function dayKey(t){return dayFormat.format(new Date(t))}
-function dailyRain(a,now){var key=dayKey(now),prev=null,base=null,last=null,ok=false;for(var i=0;i<a.length;i++){var r=a[i],v=num(r.field5);if(r.t>now||!valid(v)||v<0)continue;if(dayKey(r.t)!==key){prev=r;continue}if(!last){if(!prev||r.t-prev.t>180000||Math.abs(v-num(prev.field5))>0.001)return NaN;base=v;ok=true}else if(v<num(last.field5)-0.001)return NaN;last=r}return ok&&last&&now-last.t<=180000?Math.max(0,num(last.field5)-base):NaN}
-function panelGauge(f,r,i){if(f[0]!=='field5')return gauge(f,r,i);var g=f.slice();g[1]='Reshjet sot';var q={field5:selected===0?dailyRain(rows,Date.now()):NaN};return gauge(g,q,i).replace('</svg>','</svg><small>00:00 – aktualisht'+(valid(q.field5)?'':' · Pa referencë të sigurt')+'</small>')}
-function controls(){ $('stations').innerHTML=stations.map(function(s,i){return '<button class="'+(i===selected?'active':'')+'" onclick="station('+i+')">'+s[0]+' · '+s[1]+'</button>'}).join('');$('nav').innerHTML=tabs.map(function(t){return '<button class="'+(view===t[0]?'active':'')+'" onclick="show(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');$('nav').innerHTML+='<button onclick="showResearch()">QENDRA KËRKIMORE</button>';$('periods').innerHTML=periods.map(function(p){return '<button class="'+(hours===p[1]?'active':'')+'" onclick="setPeriod('+p[1]+')">'+p[0]+'</button>'}).join('');$('archivePeriods').innerHTML=[24,168].map(function(h){return '<button class="'+(archiveHours===h?'active':'')+'" onclick="archiveHours='+h+';pageNo=0;render()">'+(h===24?'24H':'7D')+'</button>'}).join('')}
-function showResearch(){window.location.href='research.html'}function station(i){selected=i;rows=i===0?cache:[];chosen=null;pageNo=0;render()}function show(v){view=v;chosen=null;tabs.forEach(function(t){$(t[0]).hidden=t[0]!==v});render()}function setPeriod(h){hours=h;chosen=null;render()}function windowRows(h){var end=Date.now();return rows.filter(function(r){return r.t>=periodStart(h,end)&&r.t<=end+10000})}function gauge(f,r,i){var v=num(r[f[0]]),p=valid(v)?Math.max(0,Math.min(1,(v-f[3])/(f[4]-f[3]))):0;var g=f[0]==='field4'?'<circle cx="100" cy="100" r="65" fill="none" stroke="#54748d"/><text x="100" y="25">N</text><text x="100" y="185">S</text><text x="180" y="105">E</text><text x="20" y="105">W</text>'+(valid(v)?'<path d="M100 38 L112 115 L100 105 L88 115Z" fill="'+f[5]+'" transform="rotate('+v+' 100 100)"/>':''):'<circle cx="100" cy="100" r="70" fill="none" stroke="#294359" stroke-width="11"/><circle cx="100" cy="100" r="70" fill="none" stroke="'+f[5]+'" stroke-width="11" stroke-dasharray="'+440*p+' 440" transform="rotate(-90 100 100)"/><text x="100" y="100" font-size="30">'+fmt(v,f)+'</text><text x="100" y="125">'+f[2]+'</text><text x="100" y="190" font-size="12">'+f[3]+' … '+f[4]+' '+f[2]+'</text>';return '<button class="tile" onclick="openGraph('+i+')">'+f[1]+'<svg viewBox="0 0 200 200" fill="white" text-anchor="middle">'+g+'</svg>'+(f[0]==='field4'?fmt(v,f)+'° '+(valid(v)?compass(v):''):'')+'</button>'}function openGraph(i){$('parameter').value=i;show('graphs')}
-function render(){controls();var r=rows[rows.length-1]||{},age=(Date.now()-r.t)/1000;$('stationTitle').textContent=stations[selected][0]+' · '+stations[selected][1];$('status').textContent=selected!==0?'○ Stacion i planifikuar':error?error:!r.t?'Duke pritur të dhënat...':(age>=-10&&age<=180?'● ONLINE':'○ TË DHËNA JO TË FRESKËTA')+' | '+date(r.t);$('status').style.color=selected===0&&!error&&age>=-10&&age<=180?'#48dfb2':'#ffad55';if(view==='panel')$('gauges').innerHTML=fields.map(function(f,i){return panelGauge(f,r,i)}).join('')+'<div class="tile"><p>Field 8</p><h2>Rezervë</h2><small>Për diskutim me studentët</small></div>';if(view==='graphs')draw();if(view==='archive')renderArchive();if(view==='report')report();if(view==='compare')compare()}
-function stats(a,f){var v=a.map(function(r){return num(r[f[0]])}).filter(valid);if(!v.length)return 'Pa matje';if(f[0]==='field4')return v.length+' matje · Mesatarja lineare nuk zbatohet';if(f[0]==='field5'){var decrease=v.some(function(n,i){return i>0&&n<v[i-1]-0.001});return decrease?'Numërues me zerim – totali i periudhës i papërcaktuar':'Ndryshimi mes matjes së parë dhe të fundit: '+fmt(v[v.length-1]-v[0],f)+' mm · '+v.length+' matje'}return v.length+' matje · Min '+fmt(Math.min.apply(null,v),f)+' · Max '+fmt(Math.max.apply(null,v),f)+' · Mes '+fmt(v.reduce(function(a,b){return a+b},0)/v.length,f)+' '+f[2]}
 
-function midnight(t){var k=dayKey(t).split('/'),u=Date.UTC(+k[2],+k[1]-1,+k[0]);for(var i=0;i<3;i++){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tirane',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(u)),m={};p.forEach(function(q){m[q.type]=q.value});u+=Date.UTC(+k[2],+k[1]-1,+k[0])-Date.UTC(+m.year,+m.month-1,+m.day,+m.hour,+m.minute,+m.second)}return u}
-function periodStart(h,t){return h===0?midnight(t):t-h*3600000}
-function loadWeek(){var end=Date.now(),start=end-169*3600000;function chunk(a,b){var iso=function(t){return encodeURIComponent(new Date(t).toISOString().slice(0,19).replace('T',' '))};return fetch('https://api.thingspeak.com/channels/3590683/feeds.json?results=8000&timezone=UTC&start='+iso(a)+'&end='+iso(b),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP');return r.json()}).then(function(d){if(!Array.isArray(d.feeds))throw Error('Pa feeds');if(d.feeds.length>=8000){var m=Math.floor((a+b)/2000)*1000;if(m<=a)throw Error('Kufiri API');return Promise.all([chunk(a,m),chunk(m+1000,b)]).then(function(z){return z[0].concat(z[1])})}return d.feeds.map(function(r){r.t=Date.parse(r.created_at);return r})})}return Promise.all([chunk(start,start+3*86400000),chunk(start+3*86400000,end)]).then(function(z){return z[0].concat(z[1])})}
-function rainPeriod(a,b){var v=rows.filter(function(r){return valid(num(r.field5))&&num(r.field5)>=0}),pre=null,first=null,last=null,pts=[],reset=false,gap=false;v.forEach(function(r){if(r.t<a)pre=r;else if(r.t<=b){if(!first)first=r;last=r}});if(!first||!pre||first.t-pre.t>180000||a-pre.t>180000||Math.abs(num(first.field5)-num(pre.field5))>0.001)return {total:NaN,pts:[],status:'Pa referencë të sigurt në fillim'};var prev=pre,base=num(pre.field5);v.forEach(function(r){if(r.t<a||r.t>b||reset)return;var n=num(r.field5);if(n<num(prev.field5)-0.001){reset=true;return}var g=r.t-prev.t>180000;gap=gap||g;pts.push({t:r.t,v:Math.max(0,n-base),gap:g});prev=r});var complete=!reset&&last&&b-last.t<=180000;return {total:complete?num(last.field5)-base:NaN,pts:pts,status:reset?'Zerim i numëruesit':!complete?'Mungojnë matjet në fund':gap?'Ka ndërprerje; totali nga numëruesi':'',gap:gap}}
-function sevenDayStart(t){var a=midnight(t);for(var i=0;i<6;i++)a=midnight(a-1);return a}
-function drawRain(){var c=$('chart'),w=c.clientWidth||600,h=c.clientHeight||320,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;var ctx=c.getContext('2d');ctx.scale(d,d);var end=Date.now(),start=periodStart(hours,end),L=52,R=w-15,T=25,B=h-42,bar=hours===168,z=rainPeriod(start,end),bins=[];if(bar){start=sevenDayStart(end);z=rainPeriod(start,end);for(var a=start;a<end;){var next=midnight(midnight(a)+36*3600000);var b=Math.min(end,next);bins.push({a:a,b:b,z:rainPeriod(a,b)});a=b}}var max=bar?Math.max.apply(null,[1].concat(bins.map(function(q){return valid(q.z.total)?q.z.total:0}))):Math.max.apply(null,[1].concat(z.pts.map(function(p){return p.v}))),step=Math.pow(10,Math.floor(Math.log(max/4)/Math.LN10));step=[1,2,5,10].filter(function(n){return n*step>=max/4})[0]*step;max=Math.ceil(max/step)*step;function x(t){if(bar){var i=bins.findIndex(function(q){return t>=q.a&&t<q.b});if(i<0)return t>=end?R:L;return L+(R-L)*(i+(t-bins[i].a)/(bins[i].b-bins[i].a))/bins.length}return L+(R-L)*(t-start)/Math.max(1,end-start)}function y(v){return B-(B-T)*v/max}ctx.font='12px Arial';ctx.fillStyle='#a8c3d8';ctx.fillText('mm',4,14);for(var i=0;i<=Math.round(max/step);i++){var yy=y(i*step);ctx.strokeStyle='#294359';ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();ctx.fillText((i*step).toFixed(step<1?2:0),3,yy+4)}$('stats').textContent='Reshjet '+(hours===0?'sot':'gjatë periudhës')+': '+(valid(z.total)?z.total.toFixed(2)+' mm':'—')+(z.status?' · '+z.status:'');$('point').textContent='Kliko grafikun për hollësi. — = pa referencë të sigurt.';ctx.fillStyle='#4da6ff';ctx.strokeStyle='#4da6ff';ctx.lineWidth=2;if(bar){var good=bins.filter(function(q){return valid(q.z.total)}),sum=good.reduce(function(n,q){return n+q.z.total},0);$('stats').textContent=(good.length===bins.length?'Reshjet gjatë 7 ditëve: ': 'Reshjet e konfirmuara: ')+(good.length?sum.toFixed(2)+' mm':'—')+(good.length<bins.length?' · Të dhëna të pjesshme':'')+' · Sot deri tani';$('point').innerHTML='<span style="color:#4da6ff">■</span> Reshje &nbsp; <span style="color:#4da6ff">━</span> 0 mm &nbsp; <span style="color:#ffad55">—</span> Të dhëna të pamjaftueshme · Kliko për hollësi';bins.forEach(function(q,i){var xx=x(q.a),ww=x(q.b)-xx,mid=xx+ww/2;ctx.fillStyle='#4da6ff';if(valid(q.z.total)){if(q.z.total===0)ctx.fillRect(xx+2,B-2,Math.max(1,ww-4),2);else ctx.fillRect(xx+2,y(q.z.total),Math.max(1,ww-4),B-y(q.z.total))}else{ctx.fillStyle='#ffad55';ctx.textAlign='center';ctx.fillText('—',mid,B-5)}if(valid(q.z.total)){ctx.fillStyle='#e8f5ff';ctx.textAlign='center';ctx.font='bold '+(w<500?'11':'14')+'px Arial';ctx.fillText(q.z.total.toFixed(2)+(w>=650?' mm':''),mid,Math.max(15,y(q.z.total)-8),Math.max(1,ww-5));ctx.font='12px Arial'}ctx.fillStyle='#a8c3d8';ctx.textAlign='center';if(w>500||i%2===0)ctx.fillText(dayKey(q.a).slice(0,5)+(i===bins.length-1?'*':''),mid,B+18)});c.onclick=function(e){var i=Math.floor(bins.length*(e.clientX-c.getBoundingClientRect().left-L)/(R-L)),q=bins[i];if(q)$('point').textContent=date(q.a)+' – '+date(q.b)+' | '+(valid(q.z.total)?q.z.total.toFixed(2)+' mm':q.z.status)}}else{ctx.beginPath();z.pts.forEach(function(p,i){var q=z.pts[i-1];if(!q||p.gap)ctx.moveTo(x(p.t),y(p.v));else{ctx.lineTo(x(p.t),y(q.v));ctx.lineTo(x(p.t),y(p.v))}});ctx.stroke();z.pts.forEach(function(p){ctx.beginPath();ctx.arc(x(p.t),y(p.v),1.5,0,Math.PI*2);ctx.fill()});ctx.fillStyle='#a8c3d8';for(var j=0;j<=6;j++){var t=start+(end-start)*j/6;ctx.textAlign=j===0?'left':j===6?'right':'center';if(w>500||j%2===0)ctx.fillText(time(t,hours),x(t),B+18)}c.onclick=function(e){if(!z.pts.length)return;var t=start+(end-start)*(e.clientX-c.getBoundingClientRect().left-L)/(R-L),p=z.pts.reduce(function(a,b){return Math.abs(a.t-t)<Math.abs(b.t-t)?a:b});$('point').textContent=date(p.t)+' | '+p.v.toFixed(2)+' mm'+(p.gap?' · pas ndërprerjes':'')}}}
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LRE – Portali i Projekteve</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#081a30;
+ color:#e8f5ff;
+ font:16px Arial,sans-serif;
+}
+header{
+ text-align:center;
+ background:#10283f;
+ padding:36px 16px;
+ border-bottom:1px solid #294359;
+}
+header strong{
+ display:inline-block;
+ border:2px solid #72d7ff;
+ border-radius:12px;
+ padding:12px 24px;
+ color:#72d7ff;
+ font-size:36px;
+ letter-spacing:4px;
+}
+h1{
+ color:#72d7ff;
+ font-size:clamp(22px,4vw,36px);
+ margin:18px 0 8px;
+}
+header p{color:#b4d0e3;margin:8px}
+main{max-width:1200px;margin:auto;padding:28px 18px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
+ gap:18px;
+}
+article{
+ background:#10283f;
+ border:1px solid #294359;
+ border-radius:14px;
+ padding:22px;
+ display:flex;
+ flex-direction:column;
+}
+small{color:#72d7ff;letter-spacing:1px}
+h2{font-size:21px;margin:12px 0}
+article p{color:#b4d0e3;line-height:1.5;flex:1}
+a{
+ display:block;
+ text-align:center;
+ color:white;
+ background:#175478;
+ padding:12px 16px;
+ border-radius:7px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:8px;
+}
+a:hover{background:#226c95}
+a:focus-visible{outline:3px solid #72d7ff}
+.local{background:#21654f}
+.local:hover{background:#287c60}
+.hint{
+ color:#b4d0e3;
+ font-size:12px;
+ margin-top:10px;
+ text-align:center;
+}
+footer{
+ text-align:center;
+ color:#a8c3d8;
+ padding:24px;
+ font-size:14px;
+ line-height:1.8;
+}
+.philosophy{background:#10283f;border:1px solid #294359;border-radius:14px;padding:24px clamp(16px,4vw,40px);margin:0 0 30px;text-align:center}
+.philosophy h2{color:#72d7ff;letter-spacing:1px;margin:0 0 14px}
+.philosophy p{max-width:920px;margin:0 auto;line-height:1.7;color:#e8f5ff;font-style:italic}
+.philosophy .motto{display:block;color:#72d7ff;font-size:clamp(16px,2.2vw,23px);line-height:1.5;margin-top:20px;padding-top:16px;border-top:1px solid #294359}
+</style>
+</head>
 
-function draw(){var f=fields[Number($('parameter').value)||0];if(f[0]==='field5'){drawRain();return}var a=windowRows(hours),v=a.filter(function(r){return valid(num(r[f[0]]))}),c=$('chart'),w=c.clientWidth||600,h=c.clientHeight||320,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;var ctx=c.getContext('2d');ctx.scale(d,d);var L=65,R=w-15,T=30,B=h-40,end=Date.now(),start=periodStart(hours,end);ctx.font='12px Arial';ctx.fillStyle='#e8f5ff';$('stats').textContent=stats(a,f);if(!v.length){ctx.fillText('Nuk ka matje për këtë periudhë.',15,50);return}var vals=v.map(function(r){return num(r[f[0]])}),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);if(lo===hi){lo-=f[6]===2?.1:1;hi+=f[6]===2?.1:1}var raw=(hi-lo)/5,pow=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),step=[1,2,5,10].filter(function(x){return x*pow>=raw})[0]*pow;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(f[0]!=='field1')lo=Math.max(0,lo);if(f[0]==='field2')hi=Math.min(100,hi);if(f[0]==='field4'){lo=0;hi=360;step=90}if(hi<=lo)hi=lo+step;function x(t){return L+(R-L)*(t-start)/(end-start)}function y(n){return B-(B-T)*(n-lo)/(hi-lo)}ctx.strokeStyle='#294359';ctx.fillStyle='#a8c3d8';ctx.fillText(f[2],4,14);for(var n=lo;n<=hi+step/100;n+=step){ctx.beginPath();ctx.moveTo(L,y(n));ctx.lineTo(R,y(n));ctx.stroke();ctx.fillText(n.toFixed(Math.max(0,Math.min(5,-Math.floor(Math.log(step)/Math.LN10)))),2,y(n)+4)}var ticks=hours===168?7:hours===24?8:hours===1?6:5;for(var j=0;j<=ticks;j++){var t=start+(end-start)*j/ticks,xx=x(t);ctx.beginPath();ctx.moveTo(xx,T);ctx.lineTo(xx,B);ctx.stroke();ctx.textAlign=j===0?'left':j===ticks?'right':'center';if(w>500||j%2===0||j===ticks)ctx.fillText(time(t,hours),xx,B+20)}ctx.textAlign='left';ctx.strokeStyle=f[5];ctx.lineWidth=2;ctx.beginPath();var prev=null;v.forEach(function(r){var n=num(r[f[0]]);if(!prev||r.t-prev.t>150000||(f[0]==='field4'&&Math.abs(n-num(prev[f[0]]))>180))ctx.moveTo(x(r.t),y(n));else ctx.lineTo(x(r.t),y(n));prev=r});ctx.stroke();v.forEach(function(r){ctx.fillStyle=f[5];ctx.beginPath();ctx.arc(x(r.t),y(num(r[f[0]])),v.length>1000?1:2,0,Math.PI*2);ctx.fill()});if(chosen!==null){var q=v.reduce(function(a,b){return Math.abs(a.t-chosen)<Math.abs(b.t-chosen)?a:b});var xx=x(q.t),yy=y(num(q[f[0]])),label=fmt(q[f[0]],f)+' '+f[2],dt=date(q.t),bw=Math.min(w-10,Math.max(ctx.measureText(dt).width,ctx.measureText(label).width)+18),bx=Math.max(5,Math.min(w-bw-5,xx+8)),by=Math.max(2,yy-50);ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.moveTo(xx,T);ctx.lineTo(xx,B);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(xx,yy,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#174466';ctx.fillRect(bx,by,bw,42);ctx.fillStyle='#fff';ctx.fillText(dt,bx+8,by+15);ctx.fillText(label,bx+8,by+32);$('point').textContent=dt+' | '+label}c.onclick=function(e){var rect=c.getBoundingClientRect();chosen=start+(end-start)*(e.clientX-rect.left-L)/(R-L);draw()}}
-function renderArchive(){var a=windowRows(archiveHours).slice().reverse(),size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(a.length/size));pageNo=Math.max(0,Math.min(pages-1,pageNo));$('archiveInfo').textContent=a.length+' regjistrime · Faqja '+(pageNo+1)+'/'+pages;$('table').innerHTML='<table><tr><th>Koha</th>'+fields.map(function(f){return '<th>'+f[1]+' ('+f[2]+')</th>'}).join('')+'</tr>'+a.slice(pageNo*size,pageNo*size+size).map(function(r){return '<tr><td>'+date(r.t)+'</td>'+fields.map(function(f){return '<td>'+fmt(r[f[0]],f)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}function page(n){pageNo+=n;renderArchive()}function downloadCSV(){var a=windowRows(archiveHours),s='UTC;Koha lokale;'+fields.map(function(f){return f[1]+' ('+f[2]+')'}).join(';')+'\n'+a.map(function(r){return [new Date(r.t).toISOString(),date(r.t)].concat(fields.map(function(f){return valid(num(r[f[0]]))?r[f[0]]:''})).join(';')}).join('\n');var link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',s],{type:'text/csv'}));link.download='EduClimate_'+stations[selected][0]+'_'+archiveHours+'H.csv';link.click();setTimeout(function(){URL.revokeObjectURL(link.href)},1000)}function report(){var rh=Number($('reportHours').value),a=windowRows(rh);$('summary').innerHTML='<p>'+stations[selected][1]+' · '+a.length+' regjistrime · '+date(Date.now()-rh*3600000)+' — '+date(Date.now())+'</p><table><tr><th>Parametri</th><th>Statistika</th></tr>'+fields.map(function(f){return '<tr><td>'+(f[0]==='field5'?'Reshjet gjatë periudhës':f[1])+'</td><td>'+(f[0]==='field5'?(function(z){return (valid(z.total)?z.total.toFixed(2)+' mm':'—')+(z.status?' · '+z.status:'')})(rainPeriod(Date.now()-rh*3600000,Date.now())):stats(a,f))+'</td></tr>'}).join('')+'</table>'}function compare(){var r=cache[cache.length-1]||{};$('comparison').innerHTML='<table><tr><th>Parametri</th>'+stations.map(function(s){return '<th>'+s[1]+'</th>'}).join('')+'</tr><tr><td>Matja e fundit</td><td>'+(r.t?date(r.t):'—')+'</td><td>Planifikuar</td><td>Planifikuar</td><td>Planifikuar</td></tr>'+fields.map(function(f){return '<tr><td>'+f[1]+'</td><td>'+fmt(r[f[0]],f)+' '+f[2]+'</td><td>—</td><td>—</td><td>—</td></tr>'}).join('')+'</table>'}
-function fetchRows(days,results){return fetch('https://api.thingspeak.com/channels/3590683/feeds.json?days='+days+'&results='+results,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(d){if(!Array.isArray(d.feeds))throw Error('Pa feeds');return d.feeds.map(function(r){r.t=Date.parse(r.created_at);return r}).filter(function(r){return valid(r.t)})})}function merge(a){var m={};cache.concat(a).forEach(function(r){m[r.entry_id]=r});cache=Object.keys(m).map(function(k){return m[k]}).filter(function(r){return r.t>=Date.now()-169*3600000}).sort(function(a,b){return a.t-b.t});if(selected===0)rows=cache}function update(){if(busy)return;busy=true;(cache.length?fetchRows(2,3000):loadWeek()).then(function(a){merge(a);error='';if(!cache.length)error='Nuk ka matje në kanal';}).catch(function(){error='Lidhja me ThingSpeak nuk u realizua; matjet e ruajtura mund të jenë të vjetra.'}).then(function(){busy=false;render()})}$('parameter').innerHTML=fields.map(function(f,i){return '<option value="'+i+'">'+(f[0]==='field5'?'Reshjet (mm)':f[1])+'</option>'}).join('');window.addEventListener('resize',function(){if(view==='graphs')draw()});render();update();setInterval(update,60000);
-</script></body></html>
+<body>
+
+<header>
+<strong>LRE</strong>
+<h1>LABORATORI RINOR I ELEKTRONIKËS</h1>
+<p>Portali i Projekteve Teknologjike dhe Edukative</p>
+<p>Elektronikë · IoT · Mjedis · STEM</p>
+<p>LRE DASHBOARD STANDARD V1.0</p>
+</header>
+
+<main>
+<section class="philosophy" aria-labelledby="filozofia">
+<h2 id="filozofia">FILOZOFIA E PUNËS SONË</h2>
+<p>Inteligjenca artificiale nuk duhet të zëvendësojë inteligjencën njerëzore, por të shumëfishojë aftësitë e saj, të demokratizojë dijen dhe t'i japë çdo njeriu mundësinë të marrë pjesë aktivisht në krijimin e saj.</p>
+<strong class="motto">NGA KONSUMATORË TË DIJES, NË KRIJUES TË DIJES</strong>
+</section>
+<h2>Projektet online</h2>
+
+<div class="grid">
+
+<article>
+<small>METEOROLOGJI</small>
+<h2>EduClimate Albania</h2>
+<p>Rrjeti kombëtar i stacioneve meteorologjike K–12</p>
+<a href="https://ptopollaj.github.io/educlimate-albania/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+<a class="local" href="http://192.168.1.77/" target="_blank" rel="noopener">
+DASHBOARD INDIVIDUAL – AL-00 ↗
+</a>
+<div class="hint">
+Vetëm në rrjetin lokal<br>
+Diagnostikimi
+</div>
+</article>
+
+<article>
+<small>UJË</small>
+<h2>WaterQ EduStation – Patos</h2>
+<p>Monitorimi i cilësisë së ujit</p>
+<a href="https://ptopollaj.github.io/WaterQ-EduStation-PATOS/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+<article>
+<small>MJEDIS</small>
+<h2>Pema Inteligjente e Mjedisit – Bulqizë</h2>
+<p>Monitorimi i ajrit dhe kujdesi për mjedisin</p>
+<a href="https://ptopollaj.github.io/pema-inteligjente-e-mjedisit-bulqize/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+<article>
+<small>AJËR</small>
+<h2>Ajri i Qytetit Tim – Patos</h2>
+<p>Monitorimi urban i cilësisë së ajrit</p>
+<a href="https://ptopollaj.github.io/ajri-i-qytetit-tim-patos/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+<article>
+<small>UJË</small>
+<h2>WaterQ EduStation</h2>
+<p>Monitorimi i parametrave të ujit</p>
+<a href="https://ptopollaj.github.io/WaterQ-EduStation-Dashboard/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+<article>
+<small>AJËR</small>
+<h2>AirQ EduStation</h2>
+<p>Monitorimi i cilësisë së ajrit</p>
+<a href="https://ptopollaj.github.io/airq-dashboard-edustation/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+<article>
+<small>AJËR</small>
+<h2>AirQ Dashboard – LRE</h2>
+<p>Platforma e monitorimit të ajrit</p>
+<a href="https://ptopollaj.github.io/AirQ-Dashboard/" target="_blank" rel="noopener">
+DASHBOARD PUBLIK ↗
+</a>
+</article>
+
+</div>
+</main>
+
+<footer>
+LRE · Portali i Projekteve · V1.3<br>
+LRE DASHBOARD STANDARD V1.0<br>
+Teknologji · Shkencë · Edukim<br>
+Disponueshmëria e dashboard-eve varet nga publikimi dhe burimi i të dhënave.
+</footer>
+
+</body>
+</html>
