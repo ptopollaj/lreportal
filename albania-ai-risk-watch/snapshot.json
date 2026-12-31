@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2026-12-31T20:56:00.096720+00:00",
+  "generated_utc": "2026-12-31T21:11:00.739446+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:53:53.370537+00:00",
+      "checked_utc": "2026-12-31T21:09:00.500983+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:53:55.293691+00:00",
+        "file_updated_utc": "2026-12-31T21:09:02.942696+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:54:14.308398+00:00",
+      "checked_utc": "2026-12-31T21:09:15.525728+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:54:14.618704+00:00",
+        "file_updated_utc": "2026-12-31T21:09:16.036745+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,15 +93,15 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:54:14.568411+00:00",
+      "checked_utc": "2026-12-31T21:09:15.903637+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:54:15.076655+00:00",
+        "file_updated_utc": "2026-12-31T21:09:16.321692+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
-      "total": 67,
+      "total": 68,
       "albania_count": 39,
-      "region_count": 28,
+      "region_count": 29,
       "events": [
         {
           "id": "2113119",
@@ -179,9 +179,9 @@
     "GLOFAS": {
       "status": "ALREADY_PROCESSED",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:08:36.696395+00:00",
+      "checked_utc": "2026-12-31T21:08:37.592963+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:08:37.588335+00:00",
+        "file_updated_utc": "2026-12-31T21:08:38.504663+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -633,9 +633,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:51:35.339982+00:00",
+      "checked_utc": "2026-12-31T21:06:41.931610+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:51:37.223974+00:00",
+        "file_updated_utc": "2026-12-31T21:06:43.823922+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -684,9 +684,9 @@
     "CAMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2026-12-31T20:08:34.244636+00:00",
+      "checked_utc": "2026-12-31T21:08:34.471183+00:00",
       "quality": {
-        "file_updated_utc": "2026-12-31T20:08:34.246197+00:00",
+        "file_updated_utc": "2026-12-31T21:08:34.471958+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -698,181 +698,181 @@
           "city": "TIRANA",
           "latitude": 41.3275,
           "longitude": 19.8187,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 7.0,
-          "PM10": 9.8,
-          "NO2": 5.9,
-          "SO2": 1.6,
-          "CO": 181.0,
-          "O3": 71.0
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 5.9,
+          "PM10": 8.6,
+          "NO2": 4.8,
+          "SO2": 1.4,
+          "CO": 172.0,
+          "O3": 73.0
         },
         {
           "city": "DURRES",
           "latitude": 41.3231,
           "longitude": 19.4414,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 5.8,
-          "PM10": 9.7,
-          "NO2": 4.4,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 5.7,
+          "PM10": 9.3,
+          "NO2": 3.2,
           "SO2": 0.5,
-          "CO": 167.0,
-          "O3": 69.0
+          "CO": 164.0,
+          "O3": 71.0
         },
         {
           "city": "SHKODER",
           "latitude": 42.0683,
           "longitude": 19.5126,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 9.6,
-          "PM10": 11.5,
-          "NO2": 4.7,
-          "SO2": 1.1,
-          "CO": 190.0,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 9.3,
+          "PM10": 11.1,
+          "NO2": 4.6,
+          "SO2": 1.0,
+          "CO": 186.0,
           "O3": 61.0
         },
         {
           "city": "ELBASAN",
           "latitude": 41.1125,
           "longitude": 20.0822,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 16.2,
-          "PM10": 18.0,
-          "NO2": 9.4,
-          "SO2": 1.7,
-          "CO": 238.0,
-          "O3": 50.0
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 15.3,
+          "PM10": 17.0,
+          "NO2": 8.6,
+          "SO2": 1.5,
+          "CO": 229.0,
+          "O3": 51.0
         },
         {
           "city": "KORCE",
           "latitude": 40.6186,
           "longitude": 20.7808,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 18.1,
-          "PM10": 22.6,
-          "NO2": 5.1,
-          "SO2": 0.7,
-          "CO": 232.0,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 17.2,
+          "PM10": 21.2,
+          "NO2": 4.8,
+          "SO2": 0.6,
+          "CO": 226.0,
           "O3": 46.0
         },
         {
           "city": "VLORE",
           "latitude": 40.4661,
           "longitude": 19.4914,
-          "model_time_local": "2026-12-31T21:00",
+          "model_time_local": "2026-12-31T22:00",
           "PM2_5": 3.7,
-          "PM10": 6.2,
-          "NO2": 1.9,
-          "SO2": 0.4,
-          "CO": 150.0,
-          "O3": 80.0
+          "PM10": 6.6,
+          "NO2": 1.8,
+          "SO2": 0.3,
+          "CO": 151.0,
+          "O3": 79.0
         },
         {
           "city": "FIER",
           "latitude": 40.7239,
           "longitude": 19.5561,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 11.0,
-          "PM10": 12.2,
-          "NO2": 7.8,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 10.2,
+          "PM10": 11.5,
+          "NO2": 6.1,
           "SO2": 0.4,
-          "CO": 184.0,
-          "O3": 46.0
+          "CO": 172.0,
+          "O3": 48.0
         },
         {
           "city": "BERAT",
           "latitude": 40.7058,
           "longitude": 19.9522,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 9.8,
-          "PM10": 11.4,
-          "NO2": 3.0,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 9.0,
+          "PM10": 10.5,
+          "NO2": 2.5,
           "SO2": 0.4,
-          "CO": 182.0,
-          "O3": 57.0
+          "CO": 176.0,
+          "O3": 58.0
         },
         {
           "city": "GJIROKASTER",
           "latitude": 40.0758,
           "longitude": 20.1389,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 5.3,
-          "PM10": 6.5,
-          "NO2": 5.3,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 4.9,
+          "PM10": 5.8,
+          "NO2": 5.2,
           "SO2": 0.2,
-          "CO": 175.0,
-          "O3": 50.0
+          "CO": 169.0,
+          "O3": 49.0
         },
         {
           "city": "KUKES",
           "latitude": 42.0769,
           "longitude": 20.4219,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 5.6,
-          "PM10": 7.4,
-          "NO2": 2.8,
-          "SO2": 1.7,
-          "CO": 159.0,
-          "O3": 76.0
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 5.1,
+          "PM10": 6.5,
+          "NO2": 2.1,
+          "SO2": 1.6,
+          "CO": 155.0,
+          "O3": 78.0
         },
         {
           "city": "PESHKOPI",
           "latitude": 41.685,
           "longitude": 20.4289,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 12.0,
-          "PM10": 14.7,
-          "NO2": 3.5,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 12.4,
+          "PM10": 15.0,
+          "NO2": 3.2,
           "SO2": 0.3,
-          "CO": 192.0,
-          "O3": 63.0
+          "CO": 191.0,
+          "O3": 60.0
         },
         {
           "city": "LEZHE",
           "latitude": 41.7836,
           "longitude": 19.6436,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 9.5,
-          "PM10": 12.1,
-          "NO2": 5.5,
-          "SO2": 1.8,
-          "CO": 184.0,
-          "O3": 66.0
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 7.7,
+          "PM10": 10.1,
+          "NO2": 4.0,
+          "SO2": 1.2,
+          "CO": 177.0,
+          "O3": 71.0
         },
         {
           "city": "SARANDE",
           "latitude": 39.8756,
           "longitude": 20.0053,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 5.4,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 4.9,
           "PM10": 6.3,
-          "NO2": 2.8,
+          "NO2": 2.9,
           "SO2": 0.2,
-          "CO": 154.0,
+          "CO": 153.0,
           "O3": 66.0
         },
         {
           "city": "PATOS",
           "latitude": 40.6833,
           "longitude": 19.6167,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 8.0,
-          "PM10": 9.6,
-          "NO2": 4.4,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 7.9,
+          "PM10": 9.0,
+          "NO2": 3.9,
           "SO2": 0.3,
-          "CO": 170.0,
-          "O3": 53.0
+          "CO": 165.0,
+          "O3": 52.0
         },
         {
           "city": "BULQIZE",
           "latitude": 41.4917,
           "longitude": 20.2219,
-          "model_time_local": "2026-12-31T21:00",
-          "PM2_5": 5.6,
-          "PM10": 7.0,
-          "NO2": 1.2,
+          "model_time_local": "2026-12-31T22:00",
+          "PM2_5": 5.2,
+          "PM10": 6.6,
+          "NO2": 1.1,
           "SO2": 0.3,
-          "CO": 158.0,
-          "O3": 68.0
+          "CO": 153.0,
+          "O3": 71.0
         }
       ]
     }
