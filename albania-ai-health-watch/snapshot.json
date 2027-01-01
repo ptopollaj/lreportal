@@ -1,7 +1,1245 @@
 {
   "schema": "lre-health-public-v1",
-  "utc": null,
-  "normalized": null,
-  "analysis": null,
+  "utc": "2027-01-01T20:23:57.034048+00:00",
+  "normalized": {
+    "utc": "2027-01-01T20:20:03.037338+00:00",
+    "master_utc": "2027-01-01T20:20:02.729440+00:00",
+    "master_snapshot_id": "2027-01-01T20:20:02.729440+00:00",
+    "source_status": {
+      "ISHP_ALERT": {
+        "connection": "OK",
+        "data_freshness": "STALE",
+        "check_freshness": "FRESH",
+        "quality": "OK",
+        "check_utc": "2027-01-01T13:41:37.627649+00:00"
+      },
+      "ISHP_VACCINATION": {
+        "connection": "OK",
+        "data_freshness": "STALE",
+        "check_freshness": "FRESH",
+        "quality": "REVIEW",
+        "check_utc": "2027-01-01T13:15:47.036328+00:00"
+      },
+      "WHO": {
+        "connection": "OK",
+        "data_freshness": "UNKNOWN",
+        "check_freshness": "FRESH",
+        "quality": "UNKNOWN",
+        "check_utc": "2027-01-01T12:34:50.162394+00:00"
+      },
+      "ECDC": {
+        "connection": "RATE_LIMITED",
+        "data_freshness": "UNKNOWN",
+        "check_freshness": "FRESH",
+        "quality": "UNKNOWN",
+        "check_utc": "2027-01-01T18:39:40.091863+00:00"
+      },
+      "CAMS": {
+        "connection": "OK",
+        "data_freshness": "FRESH",
+        "check_freshness": "FRESH",
+        "quality": "OK",
+        "check_utc": "2027-01-01T19:27:23.697069+00:00"
+      },
+      "RASFF": {
+        "connection": "API_ERROR",
+        "data_freshness": "UNKNOWN",
+        "check_freshness": "UNKNOWN",
+        "quality": "UNKNOWN",
+        "check_utc": null
+      },
+      "PROMED": {
+        "connection": "ACCESS_REVIEW",
+        "data_freshness": "UNKNOWN",
+        "check_freshness": "UNKNOWN",
+        "quality": "UNKNOWN",
+        "check_utc": null
+      }
+    },
+    "surveillance": {
+      "period": "2026-W32",
+      "data_freshness": "STALE",
+      "counts": {
+        "diarrhea_without_blood": 4210,
+        "diarrhea_with_blood": 0,
+        "upper_respiratory": 5013,
+        "lower_respiratory": 1500,
+        "rash_fever": 12,
+        "jaundice": 0,
+        "prolonged_unexplained_fever": 0,
+        "congenital_anomalies": 0,
+        "neonatal_conjunctivitis": 0
+      },
+      "derived_totals": {
+        "respiratory": 6513,
+        "diarrhea": 4210
+      },
+      "reporting": {
+        "reporting_units": 424,
+        "reporting_units_expected": 429,
+        "reporting_percent": 99.0
+      },
+      "source_url": "https://www.ishp.gov.al/wp-content/uploads/2026/08/Buletini-ALERT-java-32-2026-ISHP.pdf"
+    },
+    "vaccination": {
+      "period": "2026-W14",
+      "data_freshness": "STALE",
+      "national_flu": {
+        "distributed": 280000,
+        "applied": 243172,
+        "percent_reported": 87
+      },
+      "covid_vaccination": {
+        "applied": 1712,
+        "period_text": "shtë e vlefshme për përdorim personal apo zyrtar. Nga fillimi i përdorimit në javën e 43-të të vitit 2024 deri në javën e 14-të të vitit 2026, në Shqi"
+      },
+      "territory": {
+        "rows": [
+          {
+            "njvksh": "Shkodër",
+            "distributed": 14000,
+            "applied": 10989,
+            "percent_reported": 78.49,
+            "percent_calculated": 78.4929
+          },
+          {
+            "njvksh": "Malësi e Madhe",
+            "distributed": 3500,
+            "applied": 3490,
+            "percent_reported": 99.71,
+            "percent_calculated": 99.7143
+          },
+          {
+            "njvksh": "Pukë",
+            "distributed": 2500,
+            "applied": 2249,
+            "percent_reported": 89.96,
+            "percent_calculated": 89.96
+          },
+          {
+            "njvksh": "Kukës",
+            "distributed": 4000,
+            "applied": 3951,
+            "percent_reported": 98.78,
+            "percent_calculated": 98.775
+          },
+          {
+            "njvksh": "Has",
+            "distributed": 1500,
+            "applied": 1498,
+            "percent_reported": 99.87,
+            "percent_calculated": 99.8667
+          },
+          {
+            "njvksh": "Tropojë",
+            "distributed": 2000,
+            "applied": 1918,
+            "percent_reported": 95.9,
+            "percent_calculated": 95.9
+          },
+          {
+            "njvksh": "Lezhë",
+            "distributed": 6000,
+            "applied": 5980,
+            "percent_reported": 99.67,
+            "percent_calculated": 99.6667
+          },
+          {
+            "njvksh": "Mirditë",
+            "distributed": 2500,
+            "applied": 2497,
+            "percent_reported": 99.88,
+            "percent_calculated": 99.88
+          },
+          {
+            "njvksh": "Kurbin",
+            "distributed": 4500,
+            "applied": 3951,
+            "percent_reported": 87.8,
+            "percent_calculated": 87.8
+          },
+          {
+            "njvksh": "Tiranë",
+            "distributed": 36000,
+            "applied": 31364,
+            "percent_reported": 87.12,
+            "percent_calculated": 87.1222
+          },
+          {
+            "njvksh": "Kavaje",
+            "distributed": 7000,
+            "applied": 5674,
+            "percent_reported": 81.06,
+            "percent_calculated": 81.0571
+          },
+          {
+            "njvksh": "Durrës",
+            "distributed": 17000,
+            "applied": 13881,
+            "percent_reported": 81.65,
+            "percent_calculated": 81.6529
+          },
+          {
+            "njvksh": "Krujë",
+            "distributed": 6000,
+            "applied": 4931,
+            "percent_reported": 82.18,
+            "percent_calculated": 82.1833
+          },
+          {
+            "njvksh": "Dibër",
+            "distributed": 6000,
+            "applied": 5809,
+            "percent_reported": 96.82,
+            "percent_calculated": 96.8167
+          },
+          {
+            "njvksh": "Bulqizë",
+            "distributed": 3500,
+            "applied": 2438,
+            "percent_reported": 69.66,
+            "percent_calculated": 69.6571
+          },
+          {
+            "njvksh": "Mat",
+            "distributed": 3800,
+            "applied": 2953,
+            "percent_reported": 77.71,
+            "percent_calculated": 77.7105
+          },
+          {
+            "njvksh": "Fier",
+            "distributed": 27600,
+            "applied": 27562,
+            "percent_reported": 99.86,
+            "percent_calculated": 99.8623
+          },
+          {
+            "njvksh": "Mallakastër",
+            "distributed": 2900,
+            "applied": 2848,
+            "percent_reported": 98.21,
+            "percent_calculated": 98.2069
+          },
+          {
+            "njvksh": "Lushnjë",
+            "distributed": 22000,
+            "applied": 15613,
+            "percent_reported": 70.97,
+            "percent_calculated": 70.9682
+          },
+          {
+            "njvksh": "Vlorë",
+            "distributed": 18500,
+            "applied": 15759,
+            "percent_reported": 85.18,
+            "percent_calculated": 85.1838
+          },
+          {
+            "njvksh": "Delvinë",
+            "distributed": 3450,
+            "applied": 1997,
+            "percent_reported": 57.88,
+            "percent_calculated": 57.8841
+          },
+          {
+            "njvksh": "Sarandë",
+            "distributed": 4800,
+            "applied": 4315,
+            "percent_reported": 89.9,
+            "percent_calculated": 89.8958
+          },
+          {
+            "njvksh": "Gjirokastër",
+            "distributed": 7500,
+            "applied": 6488,
+            "percent_reported": 86.51,
+            "percent_calculated": 86.5067
+          },
+          {
+            "njvksh": "Përmet",
+            "distributed": 3450,
+            "applied": 3027,
+            "percent_reported": 87.74,
+            "percent_calculated": 87.7391
+          },
+          {
+            "njvksh": "Tepelenë",
+            "distributed": 3000,
+            "applied": 2577,
+            "percent_reported": 85.9,
+            "percent_calculated": 85.9
+          },
+          {
+            "njvksh": "Korçë",
+            "distributed": 11000,
+            "applied": 10933,
+            "percent_reported": 99.39,
+            "percent_calculated": 99.3909
+          },
+          {
+            "njvksh": "Pogradec",
+            "distributed": 6330,
+            "applied": 6259,
+            "percent_reported": 98.88,
+            "percent_calculated": 98.8784
+          },
+          {
+            "njvksh": "Devoll",
+            "distributed": 2500,
+            "applied": 2396,
+            "percent_reported": 95.84,
+            "percent_calculated": 95.84
+          },
+          {
+            "njvksh": "Kolonjë",
+            "distributed": 1500,
+            "applied": 1448,
+            "percent_reported": 96.53,
+            "percent_calculated": 96.5333
+          },
+          {
+            "njvksh": "Berat",
+            "distributed": 11000,
+            "applied": 10582,
+            "percent_reported": 96.2,
+            "percent_calculated": 96.2
+          },
+          {
+            "njvksh": "Kuçove",
+            "distributed": 3500,
+            "applied": 3414,
+            "percent_reported": 97.54,
+            "percent_calculated": 97.5429
+          },
+          {
+            "njvksh": "Skrapar",
+            "distributed": 3500,
+            "applied": 3500,
+            "percent_reported": 100.0,
+            "percent_calculated": 100.0
+          },
+          {
+            "njvksh": "Elbasan",
+            "distributed": 16000,
+            "applied": 11067,
+            "percent_reported": 69.17,
+            "percent_calculated": 69.1688
+          },
+          {
+            "njvksh": "Peqin",
+            "distributed": 3000,
+            "applied": 2556,
+            "percent_reported": 85.2,
+            "percent_calculated": 85.2
+          },
+          {
+            "njvksh": "Gramsh",
+            "distributed": 3500,
+            "applied": 3494,
+            "percent_reported": 99.83,
+            "percent_calculated": 99.8286
+          },
+          {
+            "njvksh": "Librazhd",
+            "distributed": 3500,
+            "applied": 2584,
+            "percent_reported": 73.83,
+            "percent_calculated": 73.8286
+          }
+        ]
+      },
+      "report_warnings": [
+        "Buletini ka mospërputhje të raportimit: kërkohet shqyrtim i burimit."
+      ],
+      "source_url": "https://www.ishp.gov.al/wp-content/uploads/2026/08/Buletini-i-vaksinimit-ndaj-Grip-dhe-Covid-19_java-14-2026.pdf"
+    },
+    "events": [
+      {
+        "source_id": "WHO",
+        "title": "Middle East respiratory syndrome (MERS) - China",
+        "publication_date": "2026-12-20",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON638"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Nipah virus infection-India",
+        "publication_date": "2026-12-19",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON634"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+        "publication_date": "2026-12-18",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON636"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Mpox clade Ia-Germany",
+        "publication_date": "2026-12-18",
+        "zone_hint": "EUROPE",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON633"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Yellow fever - WHO African Region",
+        "publication_date": "2026-12-18",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON637"
+      },
+      {
+        "source_id": "WHO",
+        "title": "WHO’s Global Public Health Intelligence Activities – 2025",
+        "publication_date": "2026-12-15",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON635"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+        "publication_date": "2026-12-04",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON632"
+      },
+      {
+        "source_id": "WHO",
+        "title": "Arboviral diseases (chikungunya, dengue, Zika) - Global",
+        "publication_date": "2026-12-03",
+        "zone_hint": "OTHER_GLOBAL",
+        "change_state": "KNOWN",
+        "report_quality": "UNKNOWN",
+        "url": "https://www.who.int/2026-DON631"
+      },
+      {
+        "source_id": "ECDC",
+        "title": "Overview of respiratory virus epidemiology in the EU/EEA, week 50, 2026",
+        "publication_date": "2026-12-21",
+        "zone_hint": "EUROPE",
+        "change_state": "OK",
+        "report_quality": "OK",
+        "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21"
+      }
+    ],
+    "air_quality": [
+      {
+        "city": "TIRANA",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 18.6,
+          "PM10": 22.5,
+          "NO2": 25.1,
+          "SO2": 2.7,
+          "CO": 255.0,
+          "O3": 39.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "DURRES",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 7.5,
+          "PM10": 13.6,
+          "NO2": 10.5,
+          "SO2": 0.5,
+          "CO": 184.0,
+          "O3": 48.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "SHKODER",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 12.8,
+          "PM10": 19.5,
+          "NO2": 6.0,
+          "SO2": 0.8,
+          "CO": 210.0,
+          "O3": 49.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "ELBASAN",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 22.3,
+          "PM10": 25.5,
+          "NO2": 20.3,
+          "SO2": 2.2,
+          "CO": 311.0,
+          "O3": 41.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "KORCE",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 6.5,
+          "PM10": 7.3,
+          "NO2": 3.6,
+          "SO2": 0.3,
+          "CO": 181.0,
+          "O3": 48.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "VLORE",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 4.4,
+          "PM10": 7.2,
+          "NO2": 3.6,
+          "SO2": 0.4,
+          "CO": 142.0,
+          "O3": 66.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "FIER",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 11.0,
+          "PM10": 12.9,
+          "NO2": 14.2,
+          "SO2": 0.9,
+          "CO": 191.0,
+          "O3": 42.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "BERAT",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 15.1,
+          "PM10": 16.3,
+          "NO2": 7.7,
+          "SO2": 0.4,
+          "CO": 210.0,
+          "O3": 44.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "GJIROKASTER",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 4.9,
+          "PM10": 5.4,
+          "NO2": 7.4,
+          "SO2": 0.2,
+          "CO": 168.0,
+          "O3": 46.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "KUKES",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 4.9,
+          "PM10": 6.9,
+          "NO2": 2.9,
+          "SO2": 1.4,
+          "CO": 152.0,
+          "O3": 61.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "PESHKOPI",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 10.6,
+          "PM10": 11.3,
+          "NO2": 4.9,
+          "SO2": 0.2,
+          "CO": 196.0,
+          "O3": 47.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "LEZHE",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 12.2,
+          "PM10": 19.0,
+          "NO2": 8.4,
+          "SO2": 2.0,
+          "CO": 207.0,
+          "O3": 55.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "SARANDE",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 5.4,
+          "PM10": 8.3,
+          "NO2": 6.1,
+          "SO2": 0.2,
+          "CO": 154.0,
+          "O3": 49.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "PATOS",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 8.6,
+          "PM10": 10.7,
+          "NO2": 9.6,
+          "SO2": 0.4,
+          "CO": 179.0,
+          "O3": 50.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      },
+      {
+        "city": "BULQIZE",
+        "model_time_local": "2027-01-01T20:00:00",
+        "source_utc": "2027-01-01T19:26:17.012173+00:00",
+        "pollutants": {
+          "PM2_5": 5.7,
+          "PM10": 8.2,
+          "NO2": 2.9,
+          "SO2": 0.2,
+          "CO": 157.0,
+          "O3": 59.0
+        },
+        "point_quality": "OK",
+        "data_freshness": "FRESH",
+        "connection": "OK"
+      }
+    ]
+  },
+  "analysis": {
+    "source_snapshot_id": "2027-01-01T20:20:02.729440+00:00",
+    "surveillance": {
+      "history_count": 32,
+      "latest_period": "2026-W32",
+      "series": [
+        {
+          "period": "2026-W01",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1236,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6972,
+            "lower_respiratory": 3108,
+            "rash_fever": 46,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10080,
+            "diarrhea_total": 1236
+          }
+        },
+        {
+          "period": "2026-W02",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1363,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 11531,
+            "lower_respiratory": 4745,
+            "rash_fever": 40,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 16276,
+            "diarrhea_total": 1363
+          }
+        },
+        {
+          "period": "2026-W03",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1510,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 12513,
+            "lower_respiratory": 5082,
+            "rash_fever": 20,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 17595,
+            "diarrhea_total": 1510
+          }
+        },
+        {
+          "period": "2026-W04",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1320,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 13194,
+            "lower_respiratory": 5229,
+            "rash_fever": 35,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 18423,
+            "diarrhea_total": 1320
+          }
+        },
+        {
+          "period": "2026-W05",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1183,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 11990,
+            "lower_respiratory": 5313,
+            "rash_fever": 20,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 17303,
+            "diarrhea_total": 1183
+          }
+        },
+        {
+          "period": "2026-W06",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1284,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 11516,
+            "lower_respiratory": 5196,
+            "rash_fever": 3,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 16712,
+            "diarrhea_total": 1284
+          }
+        },
+        {
+          "period": "2026-W07",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1283,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 10108,
+            "lower_respiratory": 4528,
+            "rash_fever": 16,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 14636,
+            "diarrhea_total": 1283
+          }
+        },
+        {
+          "period": "2026-W08",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1454,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 9308,
+            "lower_respiratory": 3790,
+            "rash_fever": 28,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 13098,
+            "diarrhea_total": 1454
+          }
+        },
+        {
+          "period": "2026-W09",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1203,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 8629,
+            "lower_respiratory": 3697,
+            "rash_fever": 36,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 12326,
+            "diarrhea_total": 1203
+          }
+        },
+        {
+          "period": "2026-W10",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1005,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7909,
+            "lower_respiratory": 3319,
+            "rash_fever": 27,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 11228,
+            "diarrhea_total": 1005
+          }
+        },
+        {
+          "period": "2026-W11",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1050,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7986,
+            "lower_respiratory": 3523,
+            "rash_fever": 26,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 11509,
+            "diarrhea_total": 1050
+          }
+        },
+        {
+          "period": "2026-W12",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 904,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6450,
+            "lower_respiratory": 3338,
+            "rash_fever": 10,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 9788,
+            "diarrhea_total": 904
+          }
+        },
+        {
+          "period": "2026-W13",
+          "analysis_eligible": false,
+          "values": {
+            "diarrhea_without_blood": 1038,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7431,
+            "lower_respiratory": 3493,
+            "rash_fever": 23,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10924,
+            "diarrhea_total": 1038
+          }
+        },
+        {
+          "period": "2026-W14",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1206,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7684,
+            "lower_respiratory": 3209,
+            "rash_fever": 20,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10893,
+            "diarrhea_total": 1206
+          }
+        },
+        {
+          "period": "2026-W15",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1156,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7015,
+            "lower_respiratory": 3618,
+            "rash_fever": 16,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10633,
+            "diarrhea_total": 1156
+          }
+        },
+        {
+          "period": "2026-W16",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1145,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7275,
+            "lower_respiratory": 2958,
+            "rash_fever": 29,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10233,
+            "diarrhea_total": 1145
+          }
+        },
+        {
+          "period": "2026-W17",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1245,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7439,
+            "lower_respiratory": 3176,
+            "rash_fever": 26,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10615,
+            "diarrhea_total": 1245
+          }
+        },
+        {
+          "period": "2026-W18",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1355,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7281,
+            "lower_respiratory": 2816,
+            "rash_fever": 26,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10097,
+            "diarrhea_total": 1355
+          }
+        },
+        {
+          "period": "2026-W19",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1399,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7896,
+            "lower_respiratory": 3020,
+            "rash_fever": 39,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10916,
+            "diarrhea_total": 1399
+          }
+        },
+        {
+          "period": "2026-W20",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1412,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7396,
+            "lower_respiratory": 2888,
+            "rash_fever": 43,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10284,
+            "diarrhea_total": 1412
+          }
+        },
+        {
+          "period": "2026-W21",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1404,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 7594,
+            "lower_respiratory": 3021,
+            "rash_fever": 42,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 10615,
+            "diarrhea_total": 1404
+          }
+        },
+        {
+          "period": "2026-W22",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1531,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6944,
+            "lower_respiratory": 2585,
+            "rash_fever": 45,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 9529,
+            "diarrhea_total": 1531
+          }
+        },
+        {
+          "period": "2026-W23",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1654,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6801,
+            "lower_respiratory": 2481,
+            "rash_fever": 43,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 9282,
+            "diarrhea_total": 1654
+          }
+        },
+        {
+          "period": "2026-W24",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 1785,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6423,
+            "lower_respiratory": 2381,
+            "rash_fever": 26,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 8804,
+            "diarrhea_total": 1785
+          }
+        },
+        {
+          "period": "2026-W25",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 2001,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 6158,
+            "lower_respiratory": 2227,
+            "rash_fever": 28,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 8385,
+            "diarrhea_total": 2001
+          }
+        },
+        {
+          "period": "2026-W26",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 2188,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 5849,
+            "lower_respiratory": 2042,
+            "rash_fever": 16,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 7891,
+            "diarrhea_total": 2188
+          }
+        },
+        {
+          "period": "2026-W27",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 2345,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 5468,
+            "lower_respiratory": 2045,
+            "rash_fever": 14,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 7513,
+            "diarrhea_total": 2345
+          }
+        },
+        {
+          "period": "2026-W28",
+          "analysis_eligible": false,
+          "values": {
+            "diarrhea_without_blood": 2426,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 5499,
+            "lower_respiratory": 2450,
+            "rash_fever": 12,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 7949,
+            "diarrhea_total": 2426
+          }
+        },
+        {
+          "period": "2026-W29",
+          "analysis_eligible": false,
+          "values": {
+            "diarrhea_without_blood": 2973,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 4997,
+            "lower_respiratory": 1760,
+            "rash_fever": 18,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 6757,
+            "diarrhea_total": 2973
+          }
+        },
+        {
+          "period": "2026-W30",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 3301,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 5164,
+            "lower_respiratory": 1728,
+            "rash_fever": 15,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 6892,
+            "diarrhea_total": 3301
+          }
+        },
+        {
+          "period": "2026-W31",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 3659,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 4970,
+            "lower_respiratory": 1595,
+            "rash_fever": 9,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 6565,
+            "diarrhea_total": 3659
+          }
+        },
+        {
+          "period": "2026-W32",
+          "analysis_eligible": true,
+          "values": {
+            "diarrhea_without_blood": 4210,
+            "diarrhea_with_blood": 0,
+            "upper_respiratory": 5013,
+            "lower_respiratory": 1500,
+            "rash_fever": 12,
+            "jaundice": 0,
+            "prolonged_unexplained_fever": 0,
+            "congenital_anomalies": 0,
+            "neonatal_conjunctivitis": 0,
+            "respiratory_total": 6513,
+            "diarrhea_total": 4210
+          }
+        }
+      ],
+      "comparisons": {
+        "respiratory_total": {
+          "week_change_percent": -0.79
+        },
+        "diarrhea_total": {
+          "week_change_percent": 15.06
+        }
+      }
+    }
+  },
   "errors": []
 }
