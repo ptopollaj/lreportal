@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-01T11:47:53.730728+00:00",
+  "generated_utc": "2027-01-01T12:02:54.536373+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T11:44:00.903933+00:00",
+      "checked_utc": "2027-01-01T11:59:08.331724+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T11:44:02.875109+00:00",
+        "file_updated_utc": "2027-01-01T11:59:10.389805+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T11:47:44.695851+00:00",
+      "checked_utc": "2027-01-01T12:02:46.052383+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T11:47:45.035191+00:00",
+        "file_updated_utc": "2027-01-01T12:02:46.573303+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +93,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T11:47:45.679024+00:00",
+      "checked_utc": "2027-01-01T12:02:46.876838+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T11:47:46.081156+00:00",
+        "file_updated_utc": "2027-01-01T12:02:47.274684+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -179,9 +179,9 @@
     "GLOFAS": {
       "status": "WAITING_FOR_DATA",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T11:01:14.215999+00:00",
+      "checked_utc": "2027-01-01T12:01:18.895430+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T11:01:18.883875+00:00",
+        "file_updated_utc": "2027-01-01T12:01:25.086838+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -633,9 +633,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T11:43:42.779703+00:00",
+      "checked_utc": "2027-01-01T11:58:48.150004+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T11:43:44.516391+00:00",
+        "file_updated_utc": "2027-01-01T11:58:49.929667+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
