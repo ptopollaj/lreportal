@@ -46,8 +46,53 @@ th{background:#edf5fb;color:#3e647f}tbody tr:hover{background:#f2f8fc}
 .foot{color:#526e84}
 @media(max-width:540px){.brand{font-size:19px}.metric{font-size:23px}}
 </style>
+<style>
+/* LRE shared RISK palette; the previous light view remains selectable. */
+:root{--chart-label:#526e84;--chart-grid:#d6e3ee;--chart-resp:#247caf;--chart-diarrhea:#139b83;--chart-review:#cf8a21}
+html:not([data-theme="light"]){
+ color-scheme:dark;--bg:#091726;--panel:#12253a;--border:#2b465c;--text:#e7f1fa;--muted:#abc2d6;
+ --blue:#83c9f4;--mint:#9adcc1;--amber:#f3cd87;--red:#ffacaa;
+ --chart-label:#abc2d6;--chart-grid:#29465e;--chart-resp:#5da9dc;--chart-diarrhea:#49c3a1;--chart-review:#f3cd87
+}
+html:not([data-theme="light"]) body{background:var(--bg);color:var(--text)}
+html:not([data-theme="light"]) header{background:#132c43;border-bottom:2px solid #285474;box-shadow:0 4px 15px #06121d80}
+html:not([data-theme="light"]) .brand{color:#83c9f4}
+html:not([data-theme="light"]) header .sub,html:not([data-theme="light"]) header .controls{color:#abc2d6}
+html:not([data-theme="light"]) header nav a,html:not([data-theme="light"]) header button{background:#18354c;border-color:#3d586d;color:#e7f1fa}
+html:not([data-theme="light"]) header nav a:hover,html:not([data-theme="light"]) header button:hover{background:#24658d;border-color:#468bb5;color:white}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3{color:#83c9f4}
+html:not([data-theme="light"]) .panel{background:#12253a;border-color:#2b465c;box-shadow:none}
+html:not([data-theme="light"]) #cards .panel,html:not([data-theme="light"]) #vaccCards .panel{background:#102c40}
+html:not([data-theme="light"]) .metric{color:#83c9f4}
+html:not([data-theme="light"]) #cards .panel:nth-child(2) .metric{color:#9adcc1}
+html:not([data-theme="light"]) #cards .panel:nth-child(3) .metric{color:#c7a8f5}
+html:not([data-theme="light"]) #cards .panel:nth-child(4) .metric{color:#f3cd87}
+html:not([data-theme="light"]) button,html:not([data-theme="light"]) select{background:#18354c;color:#e7f1fa;border-color:#456783}
+html:not([data-theme="light"]) button:hover,html:not([data-theme="light"]) select:hover{background:#24658d;border-color:#468bb5}
+html:not([data-theme="light"]) button:focus-visible,html:not([data-theme="light"]) select:focus-visible,html:not([data-theme="light"]) input:focus-visible,html:not([data-theme="light"]) textarea:focus-visible{outline-color:#83c9f4}
+html:not([data-theme="light"]) .pill{background:#19384e;color:#c4e5ff}
+html:not([data-theme="light"]) .pill.good{background:#17443e;color:#9adcc1}
+html:not([data-theme="light"]) .pill.warn{background:#443828;color:#f3cd87}
+html:not([data-theme="light"]) .pill.bad{background:#472c39;color:#ffacaa}
+html:not([data-theme="light"]) .banner{background:#293646;border-left-color:#f3cd87;color:#f4e8d0}
+html:not([data-theme="light"]) th{background:#17344b;color:#b8def9}
+html:not([data-theme="light"]) tbody tr:nth-child(even){background:#102237}
+html:not([data-theme="light"]) tbody tr:hover{background:#203c51}
+html:not([data-theme="light"]) .event{border-color:#2b465c}
+html:not([data-theme="light"]) #survStats .panel{background:#102c40;border-color:#2b465c}
+html:not([data-theme="light"]) #survStats .panel:nth-child(2){background:#153c40}
+html:not([data-theme="light"]) .chartbox{background:#0c1e30;border:1px solid #294b66;border-radius:8px}
+html:not([data-theme="light"]) #interactiveai .panel,html:not([data-theme="light"]) #aireports .panel{border-color:#2b465c;border-left-color:#5da9dc!important}
+html:not([data-theme="light"]) #interactiveai input,html:not([data-theme="light"]) #interactiveai textarea,html:not([data-theme="light"]) #aiReportSelect{background:#0b1c2d!important;color:#e4effa!important;border-color:#456783!important}
+html:not([data-theme="light"]) #aiAsk{background:#24658d;border-color:#468bb5;color:white}
+html:not([data-theme="light"]) #aiEnable{background:#17443e;color:#9adcc1;border-color:#367264}
+html:not([data-theme="light"]) #aiAnswer{background:#0c1e30;border-color:#294b66!important;border-left-color:#5da9dc!important}
+html:not([data-theme="light"]) #aiAnswer code,html:not([data-theme="light"]) #aiReportAnswer code{background:#162b40;color:#b9dcfa}
+html:not([data-theme="light"]) .foot{color:#abc2d6}
+header .controls{flex-wrap:wrap}
+</style>
 </head><body>
-<header><div class="wrap"><div class="headerrow"><div><a href="../" style="color:#e0f3fb;font-weight:600">← LRE PORTAL</a><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · NATIONAL DASHBOARD ONLINE V1.0 · VETËM LEXIM</div></div><div class="controls"><span id="updated">Duke lexuar snapshot-in publik…</span><button id="refresh">Rifresko</button></div></div>
+<header><div class="wrap"><div class="headerrow"><div><a href="../" style="color:#e0f3fb;font-weight:600">← LRE PORTAL</a><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · NATIONAL DASHBOARD ONLINE V1.1 · VETËM LEXIM</div></div><div class="controls"><span id="updated">Duke lexuar snapshot-in publik…</span><button id="themeSwitch" type="button" aria-pressed="false">Pamje e çelët</button><button id="refresh">Rifresko</button></div></div>
 <nav><a href="#overview">Përmbledhje</a><a href="#surveillance">Survejanca</a><a href="#vaccination">Vaksinimi</a><a href="#international">WHO / ECDC</a><a href="#environment">Cilësia e ajrit</a><a href="#sourcesSection">Burimet</a></nav></div></header>
 <main class="wrap">
 <section id="overview"><div class="heading"><div><h1>Monitorimi i shëndetit publik</h1><div class="muted">Snapshot publik i përditësuar nga platforma lokale · jo të dhëna drejtpërdrejt</div></div><span class="pill warn">Prototip LRE · jo alarm zyrtar</span></div>
@@ -55,7 +100,7 @@ th{background:#edf5fb;color:#3e647f}tbody tr:hover{background:#f2f8fc}
 <div id="cards" class="grid"></div></section>
 <section id="sourcesSection"><div class="heading"><h2>Gjendja e burimeve</h2><span class="muted">Gjendja teknike, jo niveli i rrezikut</span></div><div class="panel tablewrap" id="sources"></div></section>
 <section id="surveillance"><div class="heading"><h2>Survejanca epidemiologjike · ISHP ALERT</h2><span id="survPeriod" class="pill"></span></div>
-<div class="grid two"><div class="panel"><div class="heading"><h3>Rastet e sindromave të raportuara</h3><select id="metric"><option value="both">Respiratore dhe diarreike</option><option value="respiratory_total">Respiratore</option><option value="diarrhea_total">Diarreike</option><option value="rash_fever">Rash me temperaturë</option></select></div><div class="chartbox"><canvas id="trend" aria-label="Grafik historik javor"></canvas></div><div class="legend"><span><i class="dot" style="background:#247caf"></i>Respiratore / rash</span><span><i class="dot" style="background:#139b83"></i>Diarreike</span><span><i class="dot" style="background:#cf8a21"></i>Javë REVIEW</span></div><p class="note">Javët REVIEW paraqiten si pika të veçanta dhe përjashtohen nga krahasimet. Treguesit nuk përfaqësojnë diagnoza të konfirmuara.</p></div>
+<div class="grid two"><div class="panel"><div class="heading"><h3>Rastet e sindromave të raportuara</h3><select id="metric"><option value="both">Respiratore dhe diarreike</option><option value="respiratory_total">Respiratore</option><option value="diarrhea_total">Diarreike</option><option value="rash_fever">Rash me temperaturë</option></select></div><div class="chartbox"><canvas id="trend" aria-label="Grafik historik javor"></canvas></div><div class="legend"><span><i class="dot" style="background:var(--chart-resp)"></i>Respiratore / rash</span><span><i class="dot" style="background:var(--chart-diarrhea)"></i>Diarreike</span><span><i class="dot" style="background:var(--chart-review)"></i>Javë REVIEW</span></div><p class="note">Javët REVIEW paraqiten si pika të veçanta dhe përjashtohen nga krahasimet. Treguesit nuk përfaqësojnë diagnoza të konfirmuara.</p></div>
 <div class="panel"><h3>Buletini i fundit</h3><div id="survStats"></div><p class="note">Krahasime përshkruese historike, pa korrigjim sezonal dhe pa klasifikim alarmi.</p></div></div></section>
 <section id="vaccination"><div class="heading"><h2>Vaksinimi · ISHP</h2><span id="vaccPeriod" class="pill"></span></div><div id="vaccCards" class="grid"></div><div class="panel" style="margin-top:13px"><div class="heading"><h3>Njësitë vendore (NJVKSH)</h3><span class="muted">Doza të shpërndara / aplikuara</span></div><div id="vaccWarnings" class="note"></div><div id="vaccTable" class="tablewrap"></div></div></section>
 <section id="international"><div class="heading"><h2>Njoftimet ndërkombëtare</h2><span class="muted">Njoftime të ruajtura, jo numër epidemish aktive</span></div><div class="grid two"><div class="panel"><h3>WHO · Disease Outbreak News</h3><div id="who"></div></div><div class="panel"><h3>ECDC · Public Health Events</h3><div id="ecdc"></div></div></div></section>
@@ -126,12 +171,12 @@ function draw(){
  const c=$('trend'),ctx=c.getContext('2d'),width=c.clientWidth,height=c.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);if(!width||!height)return;c.width=width*dpr;c.height=height*dpr;ctx.scale(dpr,dpr);
  const n=snapshot?.normalized||{},a=snapshot?.analysis||{},valid=n.master_snapshot_id&&n.master_snapshot_id===a.source_snapshot_id;
  let series=valid&&Array.isArray(a.surveillance?.series)?a.surveillance.series:[];ctx.clearRect(0,0,width,height);
- ctx.font='11px Segoe UI';ctx.fillStyle='#526e84';if(!series.length){ctx.fillText('Seria historike nuk është e gatshme.',20,35);return}
+ ctx.font='11px Segoe UI';ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--chart-label').trim();if(!series.length){ctx.fillText('Seria historike nuk është e gatshme.',20,35);return}
  let key=$('metric').value,keys=key==='both'?['respiratory_total','diarrhea_total']:[key],max=Math.max(1,...series.flatMap(r=>keys.map(k=>Number.isFinite(r.values?.[k])?r.values[k]:0)));max=Math.ceil(max/5)*5;
  const L=48,R=12,T=15,B=32,w=width-L-R,h=height-T-B,x=i=>L+i*w/Math.max(1,series.length-1),y=v=>T+h-h*v/max;
- ctx.strokeStyle='#d6e3ee';ctx.fillStyle='#526e84';ctx.textAlign='right';for(let i=0;i<=5;i++){let yy=T+h*i/5;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(width-R,yy);ctx.stroke();ctx.fillText(nf.format(Math.round(max*(5-i)/5)),L-6,yy+4)}
+ ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--chart-grid').trim();ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--chart-label').trim();ctx.textAlign='right';for(let i=0;i<=5;i++){let yy=T+h*i/5;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(width-R,yy);ctx.stroke();ctx.fillText(nf.format(Math.round(max*(5-i)/5)),L-6,yy+4)}
  ctx.textAlign='center';for(let i=0;i<series.length;i++){if(i%Math.ceil(series.length/8)===0||i===series.length-1)ctx.fillText(series[i].period.slice(5),x(i),height-9)}
- for(let k of keys){ctx.strokeStyle=k==='diarrhea_total'?'#139b83':'#247caf';ctx.lineWidth=2;ctx.beginPath();let connected=false;series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v)||!r.analysis_eligible){connected=false;return}if(connected)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));connected=true});ctx.stroke();series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v))return;ctx.fillStyle=r.analysis_eligible?ctx.strokeStyle:'#cf8a21';ctx.beginPath();ctx.arc(x(i),y(v),r.analysis_eligible?2.5:4,0,Math.PI*2);ctx.fill()})}
+ for(let k of keys){ctx.strokeStyle=k==='diarrhea_total'?getComputedStyle(document.documentElement).getPropertyValue('--chart-diarrhea').trim():getComputedStyle(document.documentElement).getPropertyValue('--chart-resp').trim();ctx.lineWidth=2;ctx.beginPath();let connected=false;series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v)||!r.analysis_eligible){connected=false;return}if(connected)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));connected=true});ctx.stroke();series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v))return;ctx.fillStyle=r.analysis_eligible?ctx.strokeStyle:getComputedStyle(document.documentElement).getPropertyValue('--chart-review').trim();ctx.beginPath();ctx.arc(x(i),y(v),r.analysis_eligible?2.5:4,0,Math.PI*2);ctx.fill()})}
 }
 async function refresh(){if(running)return;running=true;try{let res=await fetch('./snapshot.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let p=await res.json();if(p.schema!=='lre-health-public-v1')throw Error('Formati i snapshot-it nuk njihet');if(!p.normalized){$('banner').textContent='Në pritje të publikimit të parë nga stacioni LRE. Nuk ka ende të dhëna publike.';$('updated').textContent='Snapshot: në pritje';return;}document.querySelectorAll('main section:not(#overview)').forEach(s=>s.hidden=false);render(p)}catch(e){if(snapshot){snapshot.utc=null;render(snapshot)}$('banner').textContent='Snapshot-i nuk u lexua. Pamja e mëparshme mund të jetë e vjetruar.'}finally{running=false}}
 document.querySelectorAll('main section:not(#overview)').forEach(s=>s.hidden=true);$('refresh').addEventListener('click',refresh);$('metric').addEventListener('change',draw);window.addEventListener('resize',draw);refresh();setInterval(refresh,60000);
@@ -142,4 +187,19 @@ document.querySelectorAll('main section:not(#overview)').forEach(s=>s.hidden=tru
  update();window.addEventListener('resize',update);
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(update).observe(header);
 })();
-</script></body></html>
+</script><script>
+(() => {
+ const root=document.documentElement, btn=document.getElementById('themeSwitch');
+ let light=false;try{light=localStorage.getItem('lre-health-theme')==='light'}catch(e){}
+ const setTheme=(isLight,save)=>{
+  root.dataset.theme=isLight?'light':'risk';
+  btn.textContent=isLight?'Pamje RISK':'Pamje e çelët';
+  btn.setAttribute('aria-pressed',String(isLight));
+  if(save){try{localStorage.setItem('lre-health-theme',root.dataset.theme)}catch(e){}}
+  if(typeof draw==='function')draw();
+ };
+ setTheme(light,false);
+ btn.addEventListener('click',()=>setTheme(root.dataset.theme!=='light',true));
+})();
+</script>
+</body></html>
