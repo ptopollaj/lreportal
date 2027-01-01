@@ -1,10 +1,10 @@
 {
   "schema": "lre-health-public-v1",
-  "utc": "2027-01-01T20:23:57.034048+00:00",
+  "utc": "2027-01-01T20:25:08.955306+00:00",
   "normalized": {
-    "utc": "2027-01-01T20:20:03.037338+00:00",
-    "master_utc": "2027-01-01T20:20:02.729440+00:00",
-    "master_snapshot_id": "2027-01-01T20:20:02.729440+00:00",
+    "utc": "2027-01-01T20:25:06.340777+00:00",
+    "master_utc": "2027-01-01T20:25:05.849940+00:00",
+    "master_snapshot_id": "2027-01-01T20:25:05.849940+00:00",
     "source_status": {
       "ISHP_ALERT": {
         "connection": "OK",
@@ -681,7 +681,7 @@
     ]
   },
   "analysis": {
-    "source_snapshot_id": "2027-01-01T20:20:02.729440+00:00",
+    "source_snapshot_id": "2027-01-01T20:25:05.849940+00:00",
     "surveillance": {
       "history_count": 32,
       "latest_period": "2026-W32",
