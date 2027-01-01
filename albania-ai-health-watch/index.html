@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albania AI Health Watch – LRE 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1522;--panel:#132235;--border:#d6e3ee;--text:#e8f0f7;--muted:#526e84;--mint:#139b83;--blue:#247caf;--amber:#cf8a21;--red:#ff8e95}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#101e2def;border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}.wrap{max-width:1480px;padding:22px 30px;margin:auto}.headerrow{display:flex;flex-wrap:wrap;gap:15px;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:750;letter-spacing:.025em}.sub{font-size:12px;color:var(--muted);letter-spacing:.07em}.controls{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}button,select{border:1px solid var(--border);background:#1b3248;color:var(--text);border-radius:7px;padding:9px 12px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}nav{display:flex;gap:23px;overflow:auto;margin-top:15px;white-space:nowrap}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{color:var(--mint)}section{scroll-margin-top:145px;margin:24px 0}.heading{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}h1{font-size:27px;line-height:1.25;margin:0}h2{font-size:19px;margin:0}h3{font-size:15px;margin:0 0 8px}.muted,.note{color:var(--muted);font-size:13px}.note{margin:8px 0}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.metric{font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}.pill{border-radius:20px;padding:3px 8px;font-size:11px;font-weight:650;display:inline-block;white-space:nowrap;background:#294156;color:#dce9f7}.good{background:#133d3a;color:var(--mint)}.warn{background:#493a24;color:var(--amber)}.bad{background:#4c2934;color:var(--red)}.banner{border-left:4px solid var(--amber);background:#302b23;color:#ffe2ac;padding:13px 15px;border-radius:8px;margin:18px 0}.tablewrap{overflow:auto;max-height:570px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}th,td{padding:10px 9px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}th{color:var(--muted);position:sticky;top:0;background:var(--panel);font-weight:600}tr:last-child td{border-bottom:0}td a,a{color:var(--blue)}.event{padding:12px 0;border-bottom:1px solid var(--border)}.event:first-child{padding-top:0}.event:last-child{border-bottom:0}.eventtitle{font-weight:650;font-size:15px;margin:4px 0;overflow-wrap:anywhere}.eventmeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.chartbox{height:320px;position:relative}canvas{width:100%;height:100%;display:block}.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;vertical-align:middle}.foot{margin:24px 0;color:var(--muted);font-size:12px}.empty{color:var(--muted);padding:12px 0}.num{font-variant-numeric:tabular-nums}.bar{height:8px;background:#1e3449;border-radius:5px;width:100px;overflow:hidden}.bar i{display:block;background:var(--mint);height:100%;border-radius:5px}.smallgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.smallgrid .panel{padding:12px}.error{color:var(--red)}@media(max-width:900px){.grid,.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:17px}.chartbox{height:280px}.grid.two>.panel{grid-column:span 2}}@media(max-width:540px){.grid{grid-template-columns:1fr 1fr}.grid.two{grid-template-columns:1fr}.grid.two>.panel{grid-column:auto}.wrap{padding:12px}.brand{font-size:17px}.metric{font-size:23px}.panel{padding:12px}.controls{flex-wrap:wrap}section{scroll-margin-top:180px}}
+</style>
+<style>
+:root{color-scheme:light;--bg:#edf4f9;--panel:#ffffff;--border:#d6e3ee;--text:#17334c;--muted:#526e84;--mint:#087e72;--blue:#1767a3;--amber:#945610;--red:#b32b43}
+body{background:var(--bg)}
+header{background:linear-gradient(110deg,#17476b,#247c9d);border-bottom:1px solid #0e4c6e;color:white;box-shadow:0 4px 15px #204b6325}
+header .sub,header .controls{color:#e0f3fb}
+header nav{gap:8px;margin-top:14px;padding:2px 2px 5px;overflow-x:auto;scrollbar-width:thin;align-items:center}
+header nav a{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid #ffffff40;border-radius:7px;background:#ffffff16;color:#f3faff;font-size:15px;font-weight:600;text-decoration:none;transition:background .15s}
+header nav a:hover{background:#ffffff32;color:white;text-decoration:none;border-color:#ffffff80}
+header nav a:focus-visible{outline:2px solid white;outline-offset:1px}
+section[id]{scroll-margin-top:var(--health-header-offset,170px)}
+@media(max-width:540px){header nav a{min-height:44px;padding:8px 12px;font-size:14px}}
+header button{background:#ffffff25;border-color:#ffffff66;color:white}
+.brand{font-size:24px;letter-spacing:.015em}
+section{margin:26px 0}h1{color:#123a5b}h2{color:#174b73}h3{color:#234e69}
+.panel{background:#fff;border-color:#d6e3ee;box-shadow:0 3px 16px #17476b0c}
+#cards .panel,#vaccCards .panel{border-top:4px solid #5da9dc;background:linear-gradient(148deg,#fff 50%,#f1f8fd)}
+#cards .panel:nth-child(2),#vaccCards .panel:nth-child(2){border-top-color:#3ab4a2;background:linear-gradient(148deg,#fff 50%,#effaf7)}
+#cards .panel:nth-child(3),#vaccCards .panel:nth-child(3){border-top-color:#a18bd1;background:linear-gradient(148deg,#fff 50%,#f6f2fc)}
+#cards .panel:nth-child(4),#vaccCards .panel:nth-child(4){border-top-color:#e7a753;background:linear-gradient(148deg,#fff 50%,#fff8eb)}
+.metric{color:#124c77;font-size:31px}#cards .panel:nth-child(2) .metric{color:#087b69}#cards .panel:nth-child(3) .metric{color:#6f51b0}#cards .panel:nth-child(4) .metric{color:#935c10}
+button,select{background:#eef5fb;color:#174b73;border:1px solid #b3d0e4;border-radius:8px}
+button:hover,select:hover{background:#ddecf8;border-color:#5da9dc}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2489b7;outline-offset:2px}
+.pill{background:#e6eef5;color:#47657c}.good{background:#dbf5e9;color:#08734e}.warn{background:#fff1d5;color:#85510a}.bad{background:#ffe4e8;color:#a12740}
+.banner{background:#fff5df;border-left-color:#e59e36;color:#75480c}
+th{background:#edf5fb;color:#3e647f}tbody tr:hover{background:#f2f8fc}
+.tablewrap{border-radius:8px}.event{border-color:#dce7ef}
+#international .panel:first-child{border-top:4px solid #5da9dc}
+#international .panel:nth-child(2){border-top:4px solid #a18bd1}
+#survStats .panel{background:#f1f8fc;border-color:#deebf3}
+#survStats .panel:nth-child(2){background:#edf9f5}
+#interactiveai .panel{border:1px solid #b7d6e7;border-left:5px solid #2387ad}
+#interactiveai input,#interactiveai textarea{background:#f7fbfe;color:#17334c;border-color:#bed4e3}
+#interactiveai input:focus,#interactiveai textarea:focus{outline:2px solid #5da9dc}
+#aiAsk{color:white;background:#177e9d;border:1px solid #177e9d;font-weight:700;letter-spacing:.04em}
+#aiAsk:hover{background:#126c88}#aiEnable{background:#dbf5e9;color:#08734e;border-color:#a4d8c7}
+#aiAnswer{background:#f5faff;border:1px solid #d6e7f2!important;border-left:4px solid #5da9dc!important;padding:14px 17px!important;border-radius:8px;white-space:normal!important}
+#ewTable td{white-space:normal;vertical-align:top;min-width:100px}#ewTable td:nth-child(3),#ewTable td:nth-child(4){min-width:220px}#aiAnswer p{margin:8px 0}#aiAnswer h3{margin:12px 0 6px}#aiAnswer li{margin:4px 0}#aiAnswer ul{margin:7px 0;padding-left:22px}#aiAnswer code{background:#e0edf6;padding:2px 4px;border-radius:4px}#aiAnswer .tablewrap{max-height:unset}#aiAnswer td{white-space:normal;vertical-align:top}
+.foot{color:#526e84}
+@media(max-width:540px){.brand{font-size:19px}.metric{font-size:23px}}
+</style>
+</head><body>
+<header><div class="wrap"><div class="headerrow"><div><a href="../" style="color:#e0f3fb;font-weight:600">← LRE PORTAL</a><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · NATIONAL DASHBOARD ONLINE V1.0 · VETËM LEXIM</div></div><div class="controls"><span id="updated">Duke lexuar snapshot-in publik…</span><button id="refresh">Rifresko</button></div></div>
+<nav><a href="#overview">Përmbledhje</a><a href="#surveillance">Survejanca</a><a href="#vaccination">Vaksinimi</a><a href="#international">WHO / ECDC</a><a href="#environment">Cilësia e ajrit</a><a href="#sourcesSection">Burimet</a></nav></div></header>
+<main class="wrap">
+<section id="overview"><div class="heading"><div><h1>Monitorimi i shëndetit publik</h1><div class="muted">Snapshot publik i përditësuar nga platforma lokale · jo të dhëna drejtpërdrejt</div></div><span class="pill warn">Prototip LRE · jo alarm zyrtar</span></div>
+<div id="banner" class="banner">Duke kontrolluar aktualitetin e të dhënave…</div>
+<div id="cards" class="grid"></div></section>
+<section id="sourcesSection"><div class="heading"><h2>Gjendja e burimeve</h2><span class="muted">Gjendja teknike, jo niveli i rrezikut</span></div><div class="panel tablewrap" id="sources"></div></section>
+<section id="surveillance"><div class="heading"><h2>Survejanca epidemiologjike · ISHP ALERT</h2><span id="survPeriod" class="pill"></span></div>
+<div class="grid two"><div class="panel"><div class="heading"><h3>Rastet e sindromave të raportuara</h3><select id="metric"><option value="both">Respiratore dhe diarreike</option><option value="respiratory_total">Respiratore</option><option value="diarrhea_total">Diarreike</option><option value="rash_fever">Rash me temperaturë</option></select></div><div class="chartbox"><canvas id="trend" aria-label="Grafik historik javor"></canvas></div><div class="legend"><span><i class="dot" style="background:#247caf"></i>Respiratore / rash</span><span><i class="dot" style="background:#139b83"></i>Diarreike</span><span><i class="dot" style="background:#cf8a21"></i>Javë REVIEW</span></div><p class="note">Javët REVIEW paraqiten si pika të veçanta dhe përjashtohen nga krahasimet. Treguesit nuk përfaqësojnë diagnoza të konfirmuara.</p></div>
+<div class="panel"><h3>Buletini i fundit</h3><div id="survStats"></div><p class="note">Krahasime përshkruese historike, pa korrigjim sezonal dhe pa klasifikim alarmi.</p></div></div></section>
+<section id="vaccination"><div class="heading"><h2>Vaksinimi · ISHP</h2><span id="vaccPeriod" class="pill"></span></div><div id="vaccCards" class="grid"></div><div class="panel" style="margin-top:13px"><div class="heading"><h3>Njësitë vendore (NJVKSH)</h3><span class="muted">Doza të shpërndara / aplikuara</span></div><div id="vaccWarnings" class="note"></div><div id="vaccTable" class="tablewrap"></div></div></section>
+<section id="international"><div class="heading"><h2>Njoftimet ndërkombëtare</h2><span class="muted">Njoftime të ruajtura, jo numër epidemish aktive</span></div><div class="grid two"><div class="panel"><h3>WHO · Disease Outbreak News</h3><div id="who"></div></div><div class="panel"><h3>ECDC · Public Health Events</h3><div id="ecdc"></div></div></div></section>
+<section id="environment"><div class="heading"><h2>Shëndeti mjedisor · Copernicus CAMS</h2><span id="camsState" class="pill"></span></div><div class="panel"><p class="note">Vlerësime modelore, µg/m³. Jo matje nga sensorë tokësorë, jo mesatare ditore apo klasifikim i rrezikut shëndetësor.</p><div id="airTable" class="tablewrap"></div></div></section>
+<div class="foot">Prototip edukativ LRE. Publikohen vetëm të dhëna agregate të filtruara. Mungesa e të dhënave nuk nënkupton mungesë rreziku. AI interaktive, arkivi privat dhe administrimi janë vetëm lokalë.</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let snapshot=null, running=false;
+const nf=new Intl.NumberFormat('sq-AL',{maximumFractionDigits:2});
+const f=v=>typeof v==='number'&&Number.isFinite(v)?nf.format(v):'—';
+const str=v=>v===null||v===undefined?'—':String(v);
+function elem(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=str(text);if(cls)n.className=cls;return n}
+function clear(id){let n=$(id);n.replaceChildren();return n}
+function pill(v){let s=str(v);return elem('span',s,'pill '+(['OK','FRESH','READ_OK'].includes(s)?'good':['STALE','REVIEW','UNKNOWN','RATE_LIMITED','ACCESS_REVIEW','NOT_CONFIGURED','OFFLINE','EMPTY'].includes(s)?'warn':['ERROR','API_ERROR','READ_ERROR','MISSING'].includes(s)?'bad':''))}
+function tag(id,value){let n=$(id);n.textContent=str(value);n.className=pill(value).className}
+function card(parent,label,value,note){let p=elem('div',undefined,'panel');p.append(elem('div',label,'muted'),elem('div',value,'metric'),elem('div',note,'note'));parent.append(p)}
+function table(id,headers,rows){let host=clear(id);if(!rows.length){host.append(elem('div','Nuk ka të dhëna të lexueshme.','empty'));return}let t=elem('table'),h=elem('thead'),hr=elem('tr');headers.forEach(x=>hr.append(elem('th',x)));h.append(hr);t.append(h);let b=elem('tbody');rows.forEach(row=>{let tr=elem('tr');row.forEach(v=>{let td=elem('td');if(v instanceof Node)td.append(v);else td.textContent=str(v);tr.append(td)});b.append(tr)});t.append(b);host.append(t)}
+function timestamp(v){if(!v)return '—';let d=new Date(v);return isNaN(d.getTime())?String(v):d.toLocaleString('sq-AL',{timeZone:'Europe/Tirane',dateStyle:'short',timeStyle:'short'})}
+function recent(v,h){let d=Date.parse(v);return Number.isFinite(d)&&(Date.now()-d)/3600000<=h&&(Date.now()-d)/3600000>=-5/60}
+function linkSafe(v){try{let u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+function render(payload){
+ snapshot=payload;const n=payload.normalized||{},a=payload.analysis||{},s=n.surveillance||{},v=n.vaccination||{},air=Array.isArray(n.air_quality)?n.air_quality:[],ev=Array.isArray(n.events)?n.events:[];
+ const coherent=!!(n.master_snapshot_id&&a.source_snapshot_id===n.master_snapshot_id);
+ const hist=coherent?(a.surveillance||{}):{};
+ const snapshotRecent=recent(n.utc,0.5)&&recent(n.master_utc,0.5)&&recent(payload.utc,0.5);
+ const camsCurrent=snapshotRecent&&air.length>0&&air.every(r=>r.data_freshness==='FRESH'&&r.connection==='OK'&&recent(r.source_utc,3)&&r.point_quality==='OK');
+ $('updated').textContent='Master: '+timestamp(n.master_utc);
+ const messages=[...payload.errors||[]]; if(!recent(payload.utc,0.5))messages.push("Snapshot-i publik nuk është përditësuar së fundmi.");
+ if(!snapshotRecent)messages.push('Pamja publike nuk është e freskët; prisni përditësimin nga stacioni LRE.');
+ if(!coherent)messages.push('Analiza dhe normalizimi nuk i përkasin të njëjtit snapshot.');
+ if(s.data_freshness!=='FRESH')messages.push('ISHP ALERT: të dhënat nuk përfaqësojnë gjendjen aktuale.');
+ if(v.data_freshness!=='FRESH')messages.push('ISHP vaksinimi: buletin jo aktual.');
+ if(!camsCurrent)messages.push('CAMS: aktualiteti ose plotësia nuk është konfirmuar.');
+ $('banner').textContent=messages.length?messages.join(' • '):'Burimet e shfaqura janë të kontrolluara teknikisht. Nuk është vlerësim rreziku.';
+ let cards=clear('cards');
+ card(cards,'Buletine ALERT',f(hist.history_count),hist.latest_period?'Deri në '+hist.latest_period:'Pa seri historike të përputhur');
+ card(cards,'NJVKSH në buletin',f(v.territory?.rows?.length),'Njësi vendore me të dhëna vaksinimi');
+ card(cards,'Raporte WHO / ECDC',f(ev.length),'Njoftime të mbledhura');
+ card(cards,'Pika CAMS',f(air.length),camsCurrent?'Burim dhe pamje aktuale':'Pamje jo e konfirmuar aktuale');
+ let sources=Object.entries(n.source_status||{}).map(([k,r])=>[k,pill(r.connection),pill(snapshotRecent?r.data_freshness:'UNKNOWN'),pill(snapshotRecent?r.check_freshness:'UNKNOWN'),pill(r.quality),timestamp(r.check_utc)]);
+ table('sources',['Burimi','Komunikimi','Të dhënat','Kontrolli (në snapshot)','Cilësia','Kontrolluar'],sources);
+ tag('survPeriod',(s.period||'—')+' · '+((snapshotRecent?s.data_freshness:(s.data_freshness==='STALE'?'STALE':'UNKNOWN'))||'UNKNOWN'));
+ tag('vaccPeriod',(v.period||'—')+' · '+((snapshotRecent?v.data_freshness:(v.data_freshness==='STALE'?'STALE':'UNKNOWN'))||'UNKNOWN'));
+ let stat=clear('survStats'),tot=s.derived_totals||{},rp=s.reporting||{},comps=hist.comparisons||{};
+ let stats=elem('div',undefined,'smallgrid');
+ for(const [label,value,key] of [['Respiratore',tot.respiratory,'respiratory_total'],['Diarreike',tot.diarrhea,'diarrhea_total']]){
+ let c=comps[key]||{};card(stats,label,f(value),coherent&&c.week_change_percent!==null&&c.week_change_percent!==undefined?f(c.week_change_percent)+'% ndaj javës së kaluar':'Krahasim i padisponueshëm');}
+ stat.append(stats,elem('p','Njësi raportuese: '+f(rp.reporting_units)+' / '+f(rp.reporting_units_expected)+' ('+f(rp.reporting_percent)+'%)','note'));
+ const counts=s.counts||{},labels={diarrhea_without_blood:'Diarre pa gjak',diarrhea_with_blood:'Diarre me gjak',upper_respiratory:'Respiratore të sipërme',lower_respiratory:'Respiratore të poshtme',rash_fever:'Rash me temperaturë',jaundice:'Verdhëza',prolonged_unexplained_fever:'Ethe e zgjatur',congenital_anomalies:'Anomali kongjenitale',neonatal_conjunctivitis:'Konjuktivit neonatal'};
+ for(let [key,label] of Object.entries(labels)){let line=elem('div',label+' · '+f(counts[key]),'note');stat.append(line)}
+ let vc=clear('vaccCards'),flu=v.national_flu||{},covid=v.covid_vaccination||{};
+ card(vc,'Doza gripi · shpërndarë',f(flu.distributed),'Kumulative, sipas tekstit kombëtar');
+ card(vc,'Doza gripi · aplikuar',f(flu.applied),'Kumulative, sipas tekstit kombëtar');
+ card(vc,'% e dozave të shpërndara',f(flu.percent_reported)+(flu.percent_reported==null?'':'%'),'Sipas buletinit, jo mbulim popullsie');
+ card(vc,'Doza COVID-19',f(covid.applied),covid.period_text||'Periudha sipas raportit');
+ $('vaccWarnings').textContent=(v.report_warnings||[]).map(x=>String(x)).join(' • ');
+ table('vaccTable',['NJVKSH','Shpërndarë','Aplikuar','% raportuar','% llogaritur'],(v.territory?.rows||[]).map(r=>[r.njvksh,f(r.distributed),f(r.applied),f(r.percent_reported),f(r.percent_calculated)]));
+ for(let [id,key] of [['who','WHO'],['ecdc','ECDC']]){let host=clear(id),items=ev.filter(e=>e.source_id===key).sort((x,y)=>String(y.publication_date||'').localeCompare(String(x.publication_date||'')));
+ if(!items.length)host.append(elem('div','Nuk ka raporte të mbledhura.','empty'));
+ for(let e of items){let item=elem('article',undefined,'event'),meta=elem('div',undefined,'eventmeta');meta.append(elem('span',str(e.publication_date).slice(0,10),'muted'),pill(e.zone_hint||'UNKNOWN'),pill(e.change_state||e.report_quality||'UNKNOWN'));let title=elem('div',e.title,'eventtitle');let url=linkSafe(e.url);if(url){let anchor=elem('a','Burimi zyrtar ↗');anchor.href=url;anchor.target='_blank';anchor.rel='noopener noreferrer';item.append(meta,title,anchor)}else item.append(meta,title);host.append(item)}
+ }
+ tag('camsState',camsCurrent?'FRESH':'Jo i konfirmuar aktual');
+ table('airTable',['Qyteti','Koha modelore','PM2.5','PM10','NO₂','SO₂','CO','O₃','Cilësia'],air.map(r=>[r.city,r.model_time_local,...['PM2_5','PM10','NO2','SO2','CO','O3'].map(k=>f(r.pollutants?.[k])),pill(r.point_quality)]));
+ draw();
+}
+function draw(){
+ const c=$('trend'),ctx=c.getContext('2d'),width=c.clientWidth,height=c.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);if(!width||!height)return;c.width=width*dpr;c.height=height*dpr;ctx.scale(dpr,dpr);
+ const n=snapshot?.normalized||{},a=snapshot?.analysis||{},valid=n.master_snapshot_id&&n.master_snapshot_id===a.source_snapshot_id;
+ let series=valid&&Array.isArray(a.surveillance?.series)?a.surveillance.series:[];ctx.clearRect(0,0,width,height);
+ ctx.font='11px Segoe UI';ctx.fillStyle='#526e84';if(!series.length){ctx.fillText('Seria historike nuk është e gatshme.',20,35);return}
+ let key=$('metric').value,keys=key==='both'?['respiratory_total','diarrhea_total']:[key],max=Math.max(1,...series.flatMap(r=>keys.map(k=>Number.isFinite(r.values?.[k])?r.values[k]:0)));max=Math.ceil(max/5)*5;
+ const L=48,R=12,T=15,B=32,w=width-L-R,h=height-T-B,x=i=>L+i*w/Math.max(1,series.length-1),y=v=>T+h-h*v/max;
+ ctx.strokeStyle='#d6e3ee';ctx.fillStyle='#526e84';ctx.textAlign='right';for(let i=0;i<=5;i++){let yy=T+h*i/5;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(width-R,yy);ctx.stroke();ctx.fillText(nf.format(Math.round(max*(5-i)/5)),L-6,yy+4)}
+ ctx.textAlign='center';for(let i=0;i<series.length;i++){if(i%Math.ceil(series.length/8)===0||i===series.length-1)ctx.fillText(series[i].period.slice(5),x(i),height-9)}
+ for(let k of keys){ctx.strokeStyle=k==='diarrhea_total'?'#139b83':'#247caf';ctx.lineWidth=2;ctx.beginPath();let connected=false;series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v)||!r.analysis_eligible){connected=false;return}if(connected)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));connected=true});ctx.stroke();series.forEach((r,i)=>{let v=r.values?.[k];if(!Number.isFinite(v))return;ctx.fillStyle=r.analysis_eligible?ctx.strokeStyle:'#cf8a21';ctx.beginPath();ctx.arc(x(i),y(v),r.analysis_eligible?2.5:4,0,Math.PI*2);ctx.fill()})}
+}
+async function refresh(){if(running)return;running=true;try{let res=await fetch('./snapshot.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let p=await res.json();if(p.schema!=='lre-health-public-v1')throw Error('Formati i snapshot-it nuk njihet');if(!p.normalized){$('banner').textContent='Në pritje të publikimit të parë nga stacioni LRE. Nuk ka ende të dhëna publike.';$('updated').textContent='Snapshot: në pritje';return;}document.querySelectorAll('main section:not(#overview)').forEach(s=>s.hidden=false);render(p)}catch(e){if(snapshot){snapshot.utc=null;render(snapshot)}$('banner').textContent='Snapshot-i nuk u lexua. Pamja e mëparshme mund të jetë e vjetruar.'}finally{running=false}}
+document.querySelectorAll('main section:not(#overview)').forEach(s=>s.hidden=true);$('refresh').addEventListener('click',refresh);$('metric').addEventListener('change',draw);window.addEventListener('resize',draw);refresh();setInterval(refresh,60000);
+</script><script>
+(() => {
+ const header=document.querySelector('header');
+ const update=()=>document.documentElement.style.setProperty('--health-header-offset',(header.offsetHeight+12)+'px');
+ update();window.addEventListener('resize',update);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(update).observe(header);
+})();
+</script></body></html>
