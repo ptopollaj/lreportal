@@ -25,15 +25,16 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.hero{padding:24px 0 8px
 @media(max-width:650px){.wrap{padding:16px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px}.hero{padding-top:16px}.status{padding:16px;margin-bottom:23px}.controls{width:100%}.controls button{flex:1}nav{gap:7px}.navlink{font-size:14px;padding:8px 12px;flex:1 0 auto}.brand{font-size:22px}.refs a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .aqi-panel{padding:14px;margin:14px 0;background:var(--bg);border:1px solid var(--line);border-radius:9px}.aqi-panel label{display:block;font-weight:700;color:var(--blue);margin-bottom:6px}.aqi-panel select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:7px;padding:8px 12px;background:var(--btn);color:var(--text);font:inherit;cursor:pointer}.aqi-panel select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.aqi-result{margin-top:12px;min-width:0}.aqi-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:9px 0;padding:12px;border-left:5px solid var(--blue);background:var(--panel);border-radius:6px}.aqi-score.GOOD{border-color:#56cfa7}.aqi-score.FAIR{border-color:#78bcdf}.aqi-score.MODERATE{border-color:#e9c15e}.aqi-score.POOR{border-color:#ec8754}.aqi-score.VERY_POOR{border-color:#de6262}.aqi-score.EXTREMELY_POOR{border-color:#ad83d8}.aqi-value{font-size:30px;line-height:1;font-weight:800;color:var(--text)}.aqi-panel p{margin:8px 0}.aqi-panel h4{margin:14px 0 4px}.aqi-panel .muted{font-size:13px}
+.priority{margin:0 0 27px;padding:19px 20px;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:11px;background:var(--panel)}.priority h2{margin-bottom:8px}.priority-items{display:grid;gap:10px;margin:12px 0}.priority-item{padding:13px 15px;background:var(--bg);border:1px solid var(--line);border-left:5px solid #e9c15e;border-radius:8px}.priority-item.POOR{border-left-color:#ec8754}.priority-item.VERY_POOR{border-left-color:#de6262}.priority-item.EXTREMELY_POOR{border-left-color:#ad83d8}.priority-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.priority-head strong{font-size:18px}.priority-head span{font-weight:700;color:var(--text)}.priority-item p{margin:7px 0}.priority-item strong{color:var(--blue)}.priority-item button{font-size:14px;padding:7px 13px;margin-top:5px}.priority-meta{font-size:13px;color:var(--muted)}.priority-meta a{display:inline-block;margin-left:5px}.priority h2{scroll-margin-top:15px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="portal" href="../">← LRE PORTAL</a>
-<div class="headrow"><div><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · INFORMACION PËR QYTETARËT · V2.1</div></div>
+<div class="headrow"><div><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · INFORMACION PËR QYTETARËT · V2.2</div></div>
 <div class="controls"><button id="theme" type="button">Pamje e çelët</button><button id="refresh" type="button">Rifresko</button></div></div>
 <nav aria-label="Kategoritë">
-<a class="navlink" href="#respiratory">Respiratore</a><a class="navlink" href="#food">Ushqimi dhe uji</a><a class="navlink" href="#air">Cilësia e ajrit</a><a class="navlink" href="#vaccination">Vaksinimi</a>
+<a class="navlink" href="#priority">Kujdes sot</a><a class="navlink" href="#respiratory">Respiratore</a><a class="navlink" href="#food">Ushqimi dhe uji</a><a class="navlink" href="#air">Cilësia e ajrit</a><a class="navlink" href="#vaccination">Vaksinimi</a>
 </nav>
 </div></header>
 <main class="wrap">
@@ -44,6 +45,11 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.hero{padding:24px 0 8px
 <p id="description">Këshillat e përgjithshme mbeten të disponueshme edhe kur mungojnë të dhënat aktuale.</p>
 <p class="muted" id="updated">Duke kontrolluar publikimin…</p>
 <p class="muted">Ky sistem nuk verifikon ende alarmet zyrtare. Mungesa e një njoftimi këtu nuk nënkupton mungesë rreziku.</p>
+</section>
+<section class="priority" id="priority" aria-labelledby="priority-title">
+<h2 id="priority-title">Kujdesi i sotëm · Cilësia e ajrit</h2>
+<div id="priority-content" aria-live="polite"><p>Duke kontrolluar të dhënat modelore…</p></div>
+<p class="priority-meta">Vlerësime modelore për qytetet e monitoruara, jo matje lokale ose alarme zyrtare. <a href="https://airindex.eea.europa.eu/AQI/">Këshillat EEA</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Metoda AQI</a></p>
 </section>
 <section aria-labelledby="advice-title"><h2 id="advice-title">Çfarë mund të bëj?</h2><div class="grid" id="cards"></div></section>
 <section id="source-links"><h2>Burimet zyrtare</h2><div class="sources">
@@ -79,6 +85,38 @@ function aqiRow(a,city){
  if(r.category!==AQI_CATEGORIES[rank]||!Array.isArray(r.dominant_pollutants)||!r.dominant_pollutants.length||!r.dominant_pollutants.every(x=>AQI_POLLUTANTS.includes(x))||!["general_advice","sensitive_advice"].every(k=>typeof r[k]==="string"&&r[k].length>0&&r[k].length<=300))return null;
  return {...r,label:AQI_LABELS[rank]};
 }
+function priorityRows(a,now=Date.now()){
+ if(!airFresh(a,now))return {valid:0,attention:[]};
+ const rows=Object.keys(CITIES).map(city=>aqiRow(a,city)).filter(Boolean);
+ return {valid:rows.length,attention:rows.filter(r=>AQI_CATEGORIES.indexOf(r.category)>=2).sort((a,b)=>b.aqi-a.aqi)};
+}
+function showPriority(a){
+ const out=el("priority-content");out.replaceChildren();
+ const {valid,attention}=priorityRows(a);
+ if(!valid){
+  out.append(element("p","Nuk ka AQI modelor aktual të vlefshëm. Kontrolloni burimet zyrtare për situatën e ajrit."));
+  return;
+ }
+ out.append(element("p",valid+"/15 qytete me AQI të vlefshëm · "+dateLabel(a.model_hour_utc),"muted"));
+ if(!attention.length){
+  out.append(element("p","Për këtë orë, asnjë nga "+valid+" qytetet me të dhëna të vlefshme nuk paraqitet në kategorinë mesatare ose më të dobët. Kjo nuk garanton mungesën e rrezikut."));
+  return;
+ }
+ out.append(element("p","Qytetet ku modeli tregon cilësi mesatare ose më të dobët. Shihni këshillat për qytetin tuaj."));
+ const list=element("div",undefined,"priority-items");
+ for(const r of attention){
+  const card=element("article",undefined,"priority-item "+r.category),head=element("div",undefined,"priority-head");
+  head.append(element("strong",CITIES[r.city]),element("span","AQI "+r.aqi+" · "+r.label));card.append(head);
+  const general=element("p"),sensitive=element("p");
+  general.append(element("strong","Për popullsinë: "),element("span",r.general_advice));
+  sensitive.append(element("strong","Për grupet e ndjeshme: "),element("span",r.sensitive_advice));
+  card.append(general,sensitive);
+  const btn=element("button","Shiko qytetin");btn.type="button";
+  btn.onclick=()=>{if(!fresh(current)||!airFresh(activeAir)){show();return}selectedCity=r.city;render(current.advisory.cards);el("aqi-city").focus();};
+  card.append(btn);list.append(card);
+ }
+ out.append(list);
+}
 function airWidget(){
  const box=element("div",undefined,"aqi-panel"),label=element("label","Zgjidh qytetin"),select=element("select"),result=element("div",undefined,"aqi-result");
  label.htmlFor="aqi-city";select.id="aqi-city";result.setAttribute("aria-live","polite");
@@ -110,7 +148,7 @@ function render(cards){
    out.append(card);
  }
 }
-function dateLabel(x){const t=Date.parse(x);if(!Number.isFinite(t))return "E panjohur";try{return new Intl.DateTimeFormat("sq-AL",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Tirane"}).format(t)+" (Shqipëri)"}catch{return new Date(t).toISOString()}}
+function dateLabel(x){const t=Date.parse(x);if(!Number.isFinite(t))return "E panjohur";try{return new Intl.DateTimeFormat("sq-AL",{dateStyle:"medium",timeStyle:"short",hourCycle:"h23",timeZone:"Europe/Tirane"}).format(t)+" (Shqipëri)"}catch{return new Date(t).toISOString()}}
 function fresh(p,now=Date.now()){
  const a=p?.advisory;
  if(p?.schema!=="lre-health-public-v2"||a?.schema!=="lre-health-public-advisory-v1"||a.snapshot_current!==true||a.status!=="ADVISORY_READY"||p.master_utc!==a.master_utc||!Array.isArray(a.cards)||a.cards.length!==ids.length||!ids.every(id=>a.cards.some(c=>c?.id===id)))return false;
@@ -122,10 +160,11 @@ function show(){
  const ok=fresh(current);shownFresh=ok;
  activeAir=ok&&airFresh(current.advisory.air_index)?current.advisory.air_index:null;shownAirFresh=!!activeAir;
  render(ok?current.advisory.cards:BASELINE);
+ showPriority(activeAir);
  el("headline").textContent=ok?"Këshilla të përditësuara · alarmet zyrtare të pakonfirmuara":"Vetëm këshilla të përgjithshme";
  el("description").textContent=ok?"Gjendja e çdo kategorie paraqitet më poshtë. Nuk është kryer klasifikim i rrezikut.":failed?"Publikimi i fundit nuk mund të lexohet. Për situatën aktuale kontrolloni burimet zyrtare.":"Nuk ka publikim të ri të konfirmuar nga motori i këshillimit. Për situatën aktuale kontrolloni burimet zyrtare.";
  const t=current?.master_utc??current?.normalized?.master_utc;
- el("updated").textContent=(t?"Përditësimi i burimit: "+dateLabel(t):fetched?"Përditësimi nuk është i disponueshëm":"Duke kontrolluar publikimin…");
+ el("updated").textContent=(t?"Përditësimi i pamjes: "+dateLabel(t):fetched?"Përditësimi nuk është i disponueshëm":"Duke kontrolluar publikimin…");
 }
 async function refresh(){
  if(busy)return;busy=true;el("refresh").disabled=true;
@@ -133,8 +172,8 @@ async function refresh(){
  catch{current=null;failed=true;fetched=true;}
  finally{busy=false;el("refresh").disabled=false;show()}
 }
-el("refresh").onclick=refresh;render(BASELINE);refresh();
-setInterval(refresh,60000);setInterval(()=>{if((shownFresh&&!fresh(current))||(shownAirFresh&&!airFresh(activeAir)))show()},30000);
+el("refresh").onclick=refresh;render(BASELINE);showPriority(null);refresh();
+setInterval(refresh,60000);setInterval(()=>{if((shownFresh&&!fresh(current))||(shownAirFresh&&!airFresh(activeAir)))show()},5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){show();refresh()}});
 </script>
 </body></html>
