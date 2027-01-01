@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-01T09:17:46.477666+00:00",
+  "generated_utc": "2027-01-01T09:32:47.076458+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T09:12:40.680471+00:00",
+      "checked_utc": "2027-01-01T09:27:51.532680+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T09:12:43.921433+00:00",
+        "file_updated_utc": "2027-01-01T09:27:54.336468+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T09:17:31.947898+00:00",
+      "checked_utc": "2027-01-01T09:32:33.422552+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T09:17:32.407890+00:00",
+        "file_updated_utc": "2027-01-01T09:32:33.901153+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +93,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T09:17:33.831690+00:00",
+      "checked_utc": "2027-01-01T09:32:34.895116+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T09:17:34.152045+00:00",
+        "file_updated_utc": "2027-01-01T09:32:35.308955+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -633,9 +633,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T09:12:45.797813+00:00",
+      "checked_utc": "2027-01-01T09:27:51.267040+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T09:12:47.603803+00:00",
+        "file_updated_utc": "2027-01-01T09:27:53.173195+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
