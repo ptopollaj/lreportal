@@ -24,12 +24,13 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.hero{padding:24px 0 8px
 .sources{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0}.foot{margin:30px 0 0;padding-top:17px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}#source-links{margin-top:28px}
 @media(max-width:650px){.wrap{padding:16px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px}.hero{padding-top:16px}.status{padding:16px;margin-bottom:23px}.controls{width:100%}.controls button{flex:1}nav{gap:7px}.navlink{font-size:14px;padding:8px 12px;flex:1 0 auto}.brand{font-size:22px}.refs a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.aqi-panel{padding:14px;margin:14px 0;background:var(--bg);border:1px solid var(--line);border-radius:9px}.aqi-panel label{display:block;font-weight:700;color:var(--blue);margin-bottom:6px}.aqi-panel select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:7px;padding:8px 12px;background:var(--btn);color:var(--text);font:inherit;cursor:pointer}.aqi-panel select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.aqi-result{margin-top:12px;min-width:0}.aqi-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:9px 0;padding:12px;border-left:5px solid var(--blue);background:var(--panel);border-radius:6px}.aqi-score.GOOD{border-color:#56cfa7}.aqi-score.FAIR{border-color:#78bcdf}.aqi-score.MODERATE{border-color:#e9c15e}.aqi-score.POOR{border-color:#ec8754}.aqi-score.VERY_POOR{border-color:#de6262}.aqi-score.EXTREMELY_POOR{border-color:#ad83d8}.aqi-value{font-size:30px;line-height:1;font-weight:800;color:var(--text)}.aqi-panel p{margin:8px 0}.aqi-panel h4{margin:14px 0 4px}.aqi-panel .muted{font-size:13px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="portal" href="../">← LRE PORTAL</a>
-<div class="headrow"><div><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · INFORMACION PËR QYTETARËT · V2.0</div></div>
+<div class="headrow"><div><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · INFORMACION PËR QYTETARËT · V2.1</div></div>
 <div class="controls"><button id="theme" type="button">Pamje e çelët</button><button id="refresh" type="button">Rifresko</button></div></div>
 <nav aria-label="Kategoritë">
 <a class="navlink" href="#respiratory">Respiratore</a><a class="navlink" href="#food">Ushqimi dhe uji</a><a class="navlink" href="#air">Cilësia e ajrit</a><a class="navlink" href="#vaccination">Vaksinimi</a>
@@ -62,6 +63,36 @@ function element(tag,text,cls){const e=document.createElement(tag);if(text!==und
 function setTheme(theme){document.documentElement.dataset.theme=theme;el("theme").textContent=theme==="light"?"Pamje RISK":"Pamje e çelët";try{localStorage.setItem("lre-health-theme",theme)}catch{}}
 try{setTheme(localStorage.getItem("lre-health-theme")==="light"?"light":"risk")}catch{setTheme("risk")}
 el("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"risk":"light");
+const CITIES={TIRANA:"Tiranë",DURRES:"Durrës",SHKODER:"Shkodër",ELBASAN:"Elbasan",KORCE:"Korçë",VLORE:"Vlorë",FIER:"Fier",BERAT:"Berat",GJIROKASTER:"Gjirokastër",KUKES:"Kukës",PESHKOPI:"Peshkopi",LEZHE:"Lezhë",SARANDE:"Sarandë",PATOS:"Patos",BULQIZE:"Bulqizë"};
+const AQI_CATEGORIES=["GOOD","FAIR","MODERATE","POOR","VERY_POOR","EXTREMELY_POOR"];
+const AQI_LABELS=["E mirë","E kënaqshme","Mesatare","E dobët","Shumë e dobët","Jashtëzakonisht e dobët"];
+const AQI_POLLUTANTS=["PM2.5","PM10","NO2","O3","SO2"];
+let selectedCity="TIRANA",activeAir=null,shownAirFresh=false;
+function airFresh(a,now=Date.now()){
+ const h=Date.parse(a?.model_hour_utc),v=Date.parse(a?.valid_until_utc);
+ return a?.status==="MODEL_AVAILABLE"&&a.method==="PROVIDER_EUROPEAN_AQI_MODEL"&&a.points_configured===15&&Array.isArray(a.rows)&&a.rows.length>0&&a.rows.length<=15&&a.points_valid===a.rows.length&&new Set(a.rows.map(r=>r?.city)).size===a.rows.length&&a.rows.every(r=>Object.hasOwn(CITIES,r?.city))&&Number.isFinite(h)&&h%3600000===0&&v-h===3600000&&h<=now&&now<v;
+}
+function aqiRow(a,city){
+ const r=a?.rows?.find(x=>x.city===city);
+ if(!r||typeof r.aqi!=="number"||!Number.isFinite(r.aqi)||r.aqi<0)return null;
+ const i=[20,40,60,80,100].findIndex(x=>r.aqi<=x),rank=i===-1?5:i;
+ if(r.category!==AQI_CATEGORIES[rank]||!Array.isArray(r.dominant_pollutants)||!r.dominant_pollutants.length||!r.dominant_pollutants.every(x=>AQI_POLLUTANTS.includes(x))||!["general_advice","sensitive_advice"].every(k=>typeof r[k]==="string"&&r[k].length>0&&r[k].length<=300))return null;
+ return {...r,label:AQI_LABELS[rank]};
+}
+function airWidget(){
+ const box=element("div",undefined,"aqi-panel"),label=element("label","Zgjidh qytetin"),select=element("select"),result=element("div",undefined,"aqi-result");
+ label.htmlFor="aqi-city";select.id="aqi-city";result.setAttribute("aria-live","polite");
+ for(const [id,name] of Object.entries(CITIES)){const option=element("option",name);option.value=id;select.append(option)}
+ select.value=selectedCity;box.append(label,select,result);
+ function update(){
+  selectedCity=select.value;result.replaceChildren();
+  const r=airFresh(activeAir)?aqiRow(activeAir,selectedCity):null;
+  if(!r){result.append(element("p","AQI aktual i padisponueshëm për këtë qytet."),element("p","Kontrolloni indeksin te burimi zyrtar më poshtë.","muted"));return}
+  const score=element("div",undefined,"aqi-score "+r.category);score.append(element("strong",String(r.aqi),"aqi-value"),element("span","AQI modelor · "+r.label));result.append(score);
+  result.append(element("p","Ndotësi dominues: "+r.dominant_pollutants.join(", ")),element("p","Ora e modelit: "+dateLabel(activeAir.model_hour_utc),"muted"),element("h4","Për popullsinë e përgjithshme"),element("p",r.general_advice),element("h4","Për grupet e ndjeshme"),element("p",r.sensitive_advice),element("p","Vlerësim modelor Open-Meteo / CAMS (rreth 11 km); jo matje lokale, indeks zyrtar EEA apo alarm. Grupet e ndjeshme përfshijnë persona me probleme respiratore dhe të rritur me sëmundje zemre.","muted"));
+ }
+ select.onchange=update;update();return box;
+}
 function render(cards){
  const out=el("cards");out.replaceChildren();
  for(const base of BASELINE){
@@ -71,7 +102,8 @@ function render(cards){
    const state=Object.hasOwn(stateLabels,c.state)?c.state:"CURRENT_UNVERIFIED";
    card.append(element("span",stateLabels[state],"pill "+(state==="CURRENT_UNVERIFIED"?"warn":state==="GENERAL_GUIDANCE"?"":"info")));
    card.append(element("p",typeof c.message==="string"?c.message:base.message,"message"));
-   card.append(element("h4","Masa praktike"));
+   if(base.id==="air")card.append(airWidget());
+   card.append(element("h4",base.id==="air"?"Masa të përgjithshme":"Masa praktike"));
    const list=element("ul");for(const tip of base.actions)list.append(element("li",tip));
    card.append(list);
    const refs=element("div",undefined,"refs");for(const r of base.references){if(!validRefs.has(r.url))continue;const link=element("a",r.name);link.href=r.url;refs.append(link)}card.append(refs);
@@ -88,6 +120,7 @@ function fresh(p,now=Date.now()){
 let current=null;let fetched=false;let failed=false;let busy=false;let shownFresh=false;
 function show(){
  const ok=fresh(current);shownFresh=ok;
+ activeAir=ok&&airFresh(current.advisory.air_index)?current.advisory.air_index:null;shownAirFresh=!!activeAir;
  render(ok?current.advisory.cards:BASELINE);
  el("headline").textContent=ok?"Këshilla të përditësuara · alarmet zyrtare të pakonfirmuara":"Vetëm këshilla të përgjithshme";
  el("description").textContent=ok?"Gjendja e çdo kategorie paraqitet më poshtë. Nuk është kryer klasifikim i rrezikut.":failed?"Publikimi i fundit nuk mund të lexohet. Për situatën aktuale kontrolloni burimet zyrtare.":"Nuk ka publikim të ri të konfirmuar nga motori i këshillimit. Për situatën aktuale kontrolloni burimet zyrtare.";
@@ -101,7 +134,7 @@ async function refresh(){
  finally{busy=false;el("refresh").disabled=false;show()}
 }
 el("refresh").onclick=refresh;render(BASELINE);refresh();
-setInterval(refresh,60000);setInterval(()=>{if(shownFresh&&!fresh(current))show()},30000);
+setInterval(refresh,60000);setInterval(()=>{if((shownFresh&&!fresh(current))||(shownAirFresh&&!airFresh(activeAir)))show()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){show();refresh()}});
 </script>
 </body></html>
