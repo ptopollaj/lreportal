@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-02T01:44:07.578882+00:00",
+  "generated_utc": "2027-01-02T01:59:08.159803+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T01:39:29.724683+00:00",
+      "checked_utc": "2027-01-02T01:54:36.479016+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T01:39:32.023836+00:00",
+        "file_updated_utc": "2027-01-02T01:54:38.984525+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T01:42:06.243346+00:00",
+      "checked_utc": "2027-01-02T01:57:07.531544+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T01:42:06.554964+00:00",
+        "file_updated_utc": "2027-01-02T01:57:08.048900+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -91,19 +91,90 @@
       "window_days": 30
     },
     "EMSC": {
-      "status": "ERROR",
+      "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T01:39:28.536993+00:00",
+      "checked_utc": "2027-01-02T01:54:29.152349+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T01:39:28.536458+00:00",
+        "file_updated_utc": "2027-01-02T01:54:29.517290+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
-      "total": null,
-      "albania_count": null,
-      "region_count": null,
-      "events": [],
-      "window_days": null
+      "total": 66,
+      "albania_count": 36,
+      "region_count": 30,
+      "events": [
+        {
+          "id": "2113119",
+          "zone": "SHQIPERI",
+          "place": "ALBANIA",
+          "time_utc": "2026-12-31T12:08:52.2Z",
+          "magnitude": 2.1,
+          "magnitude_type": "ml",
+          "depth_km": 15.0,
+          "latitude": 41.844,
+          "longitude": 19.585,
+          "author": "IGEO",
+          "catalog": "EMSC-RTS",
+          "review_status": null
+        },
+        {
+          "id": "2113109",
+          "zone": "SHQIPERI",
+          "place": "ALBANIA",
+          "time_utc": "2026-12-31T11:56:53.0Z",
+          "magnitude": 2.5,
+          "magnitude_type": "ml",
+          "depth_km": 15.0,
+          "latitude": 41.891,
+          "longitude": 19.646,
+          "author": "IGEO",
+          "catalog": "EMSC-RTS",
+          "review_status": null
+        },
+        {
+          "id": "2112852",
+          "zone": "SHQIPERI",
+          "place": "ALBANIA",
+          "time_utc": "2026-12-31T00:04:30.87Z",
+          "magnitude": 2.8,
+          "magnitude_type": "ml",
+          "depth_km": 11.0,
+          "latitude": 40.86,
+          "longitude": 20.38,
+          "author": "EMSC",
+          "catalog": "EMSC-RTS",
+          "review_status": null
+        },
+        {
+          "id": "2112506",
+          "zone": "SHQIPERI",
+          "place": "ALBANIA",
+          "time_utc": "2026-12-30T10:22:08.51Z",
+          "magnitude": 3.6,
+          "magnitude_type": "ml",
+          "depth_km": 0.0,
+          "latitude": 41.85,
+          "longitude": 19.55,
+          "author": "EMSC",
+          "catalog": "EMSC-RTS",
+          "review_status": null
+        },
+        {
+          "id": "2112130",
+          "zone": "SHQIPERI",
+          "place": "ALBANIA",
+          "time_utc": "2026-12-29T15:23:42.7Z",
+          "magnitude": 2.3,
+          "magnitude_type": "ml",
+          "depth_km": 15.0,
+          "latitude": 40.693,
+          "longitude": 20.179,
+          "author": "IGEO",
+          "catalog": "EMSC-RTS",
+          "review_status": null
+        }
+      ],
+      "window_days": 30
     },
     "GLOFAS": {
       "status": "ERROR",
@@ -562,9 +633,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T01:41:14.358080+00:00",
+      "checked_utc": "2027-01-02T01:56:19.655565+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T01:41:16.125630+00:00",
+        "file_updated_utc": "2027-01-02T01:56:21.506722+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
