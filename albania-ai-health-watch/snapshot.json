@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T04:17:00.942621+00:00",
-  "master_utc": "2027-01-02T04:16:58.002239+00:00",
+  "utc": "2027-01-02T04:32:10.829443+00:00",
+  "master_utc": "2027-01-02T04:32:07.680493+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T04:17:00.942621+00:00",
-    "master_utc": "2027-01-02T04:16:58.002239+00:00",
-    "valid_until_utc": "2027-01-02T04:46:58.002239+00:00",
+    "utc": "2027-01-02T04:32:10.829443+00:00",
+    "master_utc": "2027-01-02T04:32:07.680493+00:00",
+    "valid_until_utc": "2027-01-02T05:02:07.680493+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -78,7 +78,7 @@
           }
         ],
         "model_points": 15,
-        "latest_source_utc": "2027-01-02T03:26:19.078426+00:00"
+        "latest_source_utc": "2027-01-02T04:26:19.319330+00:00"
       },
       {
         "id": "vaccination",
