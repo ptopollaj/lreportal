@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T15:18:49.767796+00:00",
-  "master_utc": "2027-01-02T15:18:47.326198+00:00",
+  "utc": "2027-01-02T15:33:59.689674+00:00",
+  "master_utc": "2027-01-02T15:33:56.709757+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T15:18:49.767796+00:00",
-    "master_utc": "2027-01-02T15:18:47.326198+00:00",
-    "valid_until_utc": "2027-01-02T15:48:47.326198+00:00",
+    "utc": "2027-01-02T15:33:59.689674+00:00",
+    "master_utc": "2027-01-02T15:33:56.709757+00:00",
+    "valid_until_utc": "2027-01-02T16:03:56.709757+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -78,7 +78,7 @@
           }
         ],
         "model_points": 15,
-        "latest_source_utc": "2027-01-02T14:26:22.511148+00:00"
+        "latest_source_utc": "2027-01-02T15:26:22.946081+00:00"
       },
       {
         "id": "vaccination",
@@ -869,15 +869,15 @@
   "transparency": {
     "schema": "lre-health-transparency-v1",
     "status": "OBSERVED",
-    "observed_utc": "2027-01-02T15:17:59.812205+00:00",
+    "observed_utc": "2027-01-02T15:33:03.263447+00:00",
     "interval_seconds": 60,
     "local_read": "OK",
     "public_read": "OK",
-    "snapshot_difference_seconds": 609.211,
+    "snapshot_difference_seconds": 607.942,
     "master_matches": {
-      "count": 15,
+      "count": 16,
       "min_seconds": 0.0,
-      "mean_seconds": 52.291,
+      "mean_seconds": 52.788,
       "max_seconds": 60.472,
       "gaps": 0
     },
