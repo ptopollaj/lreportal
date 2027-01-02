@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T07:33:35.602063+00:00",
-  "master_utc": "2027-01-02T07:33:29.937156+00:00",
+  "utc": "2027-01-02T07:48:52.848466+00:00",
+  "master_utc": "2027-01-02T07:48:47.051076+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T07:33:35.602063+00:00",
-    "master_utc": "2027-01-02T07:33:29.937156+00:00",
-    "valid_until_utc": "2027-01-02T08:03:29.937156+00:00",
+    "utc": "2027-01-02T07:48:52.848466+00:00",
+    "master_utc": "2027-01-02T07:48:47.051076+00:00",
+    "valid_until_utc": "2027-01-02T08:18:47.051076+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
