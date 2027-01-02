@@ -1,71 +1,31 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-02T15:46:42.057285+00:00",
-  "sources_normalized": 6,
+  "generated_utc": "2027-01-02T16:01:42.549287+00:00",
+  "sources_normalized": 5,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
-      "status": "API_OK",
-      "normalization_status": "OK",
-      "checked_utc": "2027-01-02T15:45:03.083408+00:00",
+      "status": null,
+      "normalization_status": "ERROR",
+      "checked_utc": null,
       "quality": {
-        "file_updated_utc": "2027-01-02T15:45:14.427568+00:00",
+        "file_updated_utc": "2027-01-02T16:00:59.401883+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
-      "albania_count": 0,
-      "region_count": 3,
-      "active_count": 0,
-      "historical_count": 3,
-      "unknown_activity_count": 0,
-      "events": [
-        {
-          "id": 1030252,
-          "episode_id": 40,
-          "zone": "RAJON",
-          "phenomenon": "ZJARR PYJOR",
-          "alert": "Orange",
-          "active": false,
-          "start": "2026-08-05T00:00:00",
-          "end": "2026-08-25T00:00:00",
-          "latitude": 44.8678,
-          "longitude": 21.1671,
-          "provider": "GWIS"
-        },
-        {
-          "id": 1029987,
-          "episode_id": 18,
-          "zone": "RAJON",
-          "phenomenon": "ZJARR PYJOR",
-          "alert": "Orange",
-          "active": false,
-          "start": "2026-07-31T00:00:00",
-          "end": "2026-08-05T00:00:00",
-          "latitude": 38.122,
-          "longitude": 23.2591,
-          "provider": "GWIS"
-        },
-        {
-          "id": 1029958,
-          "episode_id": 4,
-          "zone": "RAJON",
-          "phenomenon": "ZJARR PYJOR",
-          "alert": "Orange",
-          "active": false,
-          "start": "2026-07-30T00:00:00",
-          "end": "2026-08-01T00:00:00",
-          "latitude": 35.1684,
-          "longitude": 24.4625,
-          "provider": "GWIS"
-        }
-      ]
+      "albania_count": null,
+      "region_count": null,
+      "active_count": null,
+      "historical_count": null,
+      "unknown_activity_count": null,
+      "events": []
     },
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T15:43:17.974009+00:00",
+      "checked_utc": "2027-01-02T15:58:19.581663+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T15:43:18.296933+00:00",
+        "file_updated_utc": "2027-01-02T15:58:20.067695+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +53,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T15:45:32.663865+00:00",
+      "checked_utc": "2027-01-02T16:00:33.741829+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T15:45:32.994521+00:00",
+        "file_updated_utc": "2027-01-02T16:00:34.169548+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -607,9 +567,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T15:41:54.413922+00:00",
+      "checked_utc": "2027-01-02T15:57:00.198600+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T15:41:56.240761+00:00",
+        "file_updated_utc": "2027-01-02T15:57:02.016222+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
