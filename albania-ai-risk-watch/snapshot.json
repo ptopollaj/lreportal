@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-02T12:00:33.273861+00:00",
+  "generated_utc": "2027-01-02T12:15:33.674636+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T11:58:03.694687+00:00",
+      "checked_utc": "2027-01-02T12:13:14.466804+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T11:58:05.594821+00:00",
+        "file_updated_utc": "2027-01-02T12:13:17.358293+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T11:57:57.242352+00:00",
+      "checked_utc": "2027-01-02T12:12:58.239721+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T11:57:57.566622+00:00",
+        "file_updated_utc": "2027-01-02T12:12:58.554874+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,15 +93,15 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T11:55:13.149393+00:00",
+      "checked_utc": "2027-01-02T12:10:14.267692+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T11:55:13.560194+00:00",
+        "file_updated_utc": "2027-01-02T12:10:14.647269+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
-      "total": 64,
+      "total": 63,
       "albania_count": 35,
-      "region_count": 29,
+      "region_count": 28,
       "events": [
         {
           "id": "2113119",
@@ -633,9 +633,9 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T11:55:06.465786+00:00",
+      "checked_utc": "2027-01-02T12:10:11.821459+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T11:55:08.273167+00:00",
+        "file_updated_utc": "2027-01-02T12:10:13.550505+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
