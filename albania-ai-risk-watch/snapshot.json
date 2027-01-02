@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-02T13:31:37.345187+00:00",
+  "generated_utc": "2027-01-02T13:46:37.813456+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T13:28:56.653970+00:00",
+      "checked_utc": "2027-01-02T13:44:03.293130+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T13:28:59.103354+00:00",
+        "file_updated_utc": "2027-01-02T13:44:05.655083+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T13:28:05.121854+00:00",
+      "checked_utc": "2027-01-02T13:43:06.477593+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T13:28:05.782042+00:00",
+        "file_updated_utc": "2027-01-02T13:43:06.802945+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +93,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T13:30:20.920262+00:00",
+      "checked_utc": "2027-01-02T13:45:22.035939+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T13:30:21.282505+00:00",
+        "file_updated_utc": "2027-01-02T13:45:22.396449+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -607,16 +607,40 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T13:30:51.134478+00:00",
+      "checked_utc": "2027-01-02T13:45:57.079892+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T13:30:53.401731+00:00",
+        "file_updated_utc": "2027-01-02T13:45:58.938848+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
       "days": 1,
       "albania_approx": 0,
-      "region_count": 1,
+      "region_count": 3,
       "detections": [
+        {
+          "source": "VIIRS_NOAA20_NRT",
+          "satellite": "N20",
+          "latitude": 39.2368,
+          "longitude": 22.68666,
+          "acquisition_utc": "2027-01-02T11:34:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 4.5,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA20_NRT",
+          "satellite": "N20",
+          "latitude": 39.65577,
+          "longitude": 21.63406,
+          "acquisition_utc": "2027-01-02T11:36:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 4.93,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
         {
           "source": "VIIRS_NOAA21_NRT",
           "satellite": "N21",
