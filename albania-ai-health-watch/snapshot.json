@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T12:49:08.867690+00:00",
-  "master_utc": "2027-01-02T12:49:02.959187+00:00",
+  "utc": "2027-01-02T12:59:26.073225+00:00",
+  "master_utc": "2027-01-02T12:59:21.295304+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T12:49:08.867690+00:00",
-    "master_utc": "2027-01-02T12:49:02.959187+00:00",
-    "valid_until_utc": "2027-01-02T13:19:02.959187+00:00",
+    "utc": "2027-01-02T12:59:26.073225+00:00",
+    "master_utc": "2027-01-02T12:59:21.295304+00:00",
+    "valid_until_utc": "2027-01-02T13:29:21.295304+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -865,5 +865,22 @@
         "url": "https://www.who.int/2026-DON631"
       }
     ]
+  },
+  "transparency": {
+    "schema": "lre-health-transparency-v1",
+    "status": "OBSERVED",
+    "observed_utc": "2027-01-02T12:58:30.689964+00:00",
+    "interval_seconds": 60,
+    "local_read": "OK",
+    "public_read": "OK",
+    "snapshot_difference_seconds": 311.216,
+    "master_matches": {
+      "count": 5,
+      "min_seconds": 60.274,
+      "mean_seconds": 60.361,
+      "max_seconds": 60.472,
+      "gaps": 0
+    },
+    "institutional_publication_latency": null
   }
 }
