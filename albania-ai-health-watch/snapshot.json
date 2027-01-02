@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T14:48:27.900552+00:00",
-  "master_utc": "2027-01-02T14:48:25.327430+00:00",
+  "utc": "2027-01-02T15:03:40.448282+00:00",
+  "master_utc": "2027-01-02T15:03:36.684860+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T14:48:27.900552+00:00",
-    "master_utc": "2027-01-02T14:48:25.327430+00:00",
-    "valid_until_utc": "2027-01-02T15:18:25.327430+00:00",
+    "utc": "2027-01-02T15:03:40.448282+00:00",
+    "master_utc": "2027-01-02T15:03:36.684860+00:00",
+    "valid_until_utc": "2027-01-02T15:33:36.684860+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -103,46 +103,13 @@
     "air_index": {
       "status": "MODEL_AVAILABLE",
       "method": "PROVIDER_EUROPEAN_AQI_MODEL",
-      "model_hour_utc": "2027-01-02T14:00:00+00:00",
-      "valid_until_utc": "2027-01-02T15:00:00+00:00",
+      "model_hour_utc": "2027-01-02T15:00:00+00:00",
+      "valid_until_utc": "2027-01-02T16:00:00+00:00",
       "points_valid": 15,
       "points_configured": 15,
       "rows": [
         {
           "city": "TIRANA",
-          "aqi": 29,
-          "category": "FAIR",
-          "label": "E kënaqshme",
-          "dominant_pollutants": [
-            "O3"
-          ],
-          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
-          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
-        },
-        {
-          "city": "DURRES",
-          "aqi": 31,
-          "category": "FAIR",
-          "label": "E kënaqshme",
-          "dominant_pollutants": [
-            "O3"
-          ],
-          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
-          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
-        },
-        {
-          "city": "SHKODER",
-          "aqi": 27,
-          "category": "FAIR",
-          "label": "E kënaqshme",
-          "dominant_pollutants": [
-            "O3"
-          ],
-          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
-          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
-        },
-        {
-          "city": "ELBASAN",
           "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
@@ -153,8 +120,41 @@
           "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
         },
         {
-          "city": "KORCE",
+          "city": "DURRES",
           "aqi": 32,
+          "category": "FAIR",
+          "label": "E kënaqshme",
+          "dominant_pollutants": [
+            "O3"
+          ],
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
+        },
+        {
+          "city": "SHKODER",
+          "aqi": 28,
+          "category": "FAIR",
+          "label": "E kënaqshme",
+          "dominant_pollutants": [
+            "O3"
+          ],
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
+        },
+        {
+          "city": "ELBASAN",
+          "aqi": 26,
+          "category": "FAIR",
+          "label": "E kënaqshme",
+          "dominant_pollutants": [
+            "O3"
+          ],
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
+        },
+        {
+          "city": "KORCE",
+          "aqi": 29,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -187,7 +187,7 @@
         },
         {
           "city": "BERAT",
-          "aqi": 30,
+          "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -198,7 +198,7 @@
         },
         {
           "city": "GJIROKASTER",
-          "aqi": 27,
+          "aqi": 25,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -209,7 +209,7 @@
         },
         {
           "city": "KUKES",
-          "aqi": 29,
+          "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -220,7 +220,7 @@
         },
         {
           "city": "PESHKOPI",
-          "aqi": 29,
+          "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -242,7 +242,7 @@
         },
         {
           "city": "SARANDE",
-          "aqi": 26,
+          "aqi": 25,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -253,7 +253,7 @@
         },
         {
           "city": "PATOS",
-          "aqi": 29,
+          "aqi": 27,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -264,7 +264,7 @@
         },
         {
           "city": "BULQIZE",
-          "aqi": 31,
+          "aqi": 30,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -869,15 +869,15 @@
   "transparency": {
     "schema": "lre-health-transparency-v1",
     "status": "OBSERVED",
-    "observed_utc": "2027-01-02T14:47:54.018453+00:00",
+    "observed_utc": "2027-01-02T15:02:56.638649+00:00",
     "interval_seconds": 60,
     "local_read": "OK",
     "public_read": "OK",
-    "snapshot_difference_seconds": 610.359,
+    "snapshot_difference_seconds": 608.31,
     "master_matches": {
-      "count": 13,
+      "count": 14,
       "min_seconds": 0.0,
-      "mean_seconds": 51.059,
+      "mean_seconds": 51.715,
       "max_seconds": 60.472,
       "gaps": 0
     },
