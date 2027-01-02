@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T14:02:53.493246+00:00",
-  "master_utc": "2027-01-02T14:02:49.592127+00:00",
+  "utc": "2027-01-02T14:18:03.967836+00:00",
+  "master_utc": "2027-01-02T14:18:00.731855+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T14:02:53.493246+00:00",
-    "master_utc": "2027-01-02T14:02:49.592127+00:00",
-    "valid_until_utc": "2027-01-02T14:32:49.592127+00:00",
+    "utc": "2027-01-02T14:18:03.967836+00:00",
+    "master_utc": "2027-01-02T14:18:00.731855+00:00",
+    "valid_until_utc": "2027-01-02T14:48:00.731855+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -869,15 +869,15 @@
   "transparency": {
     "schema": "lre-health-transparency-v1",
     "status": "OBSERVED",
-    "observed_utc": "2027-01-02T14:02:43.976849+00:00",
+    "observed_utc": "2027-01-02T14:17:47.471604+00:00",
     "interval_seconds": 60,
     "local_read": "OK",
     "public_read": "OK",
-    "snapshot_difference_seconds": 306.128,
+    "snapshot_difference_seconds": 609.614,
     "master_matches": {
-      "count": 10,
+      "count": 11,
       "min_seconds": 0.0,
-      "mean_seconds": 54.31,
+      "mean_seconds": 49.373,
       "max_seconds": 60.472,
       "gaps": 0
     },
