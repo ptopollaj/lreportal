@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-02T14:31:39.378518+00:00",
+  "generated_utc": "2027-01-02T14:46:39.882292+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T14:29:26.543099+00:00",
+      "checked_utc": "2027-01-02T14:44:33.800104+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T14:29:29.114125+00:00",
+        "file_updated_utc": "2027-01-02T14:44:36.291336+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T14:28:11.488797+00:00",
+      "checked_utc": "2027-01-02T14:43:12.839775+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T14:28:11.816361+00:00",
+        "file_updated_utc": "2027-01-02T14:43:13.155663+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +93,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T14:30:25.455224+00:00",
+      "checked_utc": "2027-01-02T14:45:26.489362+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T14:30:25.798492+00:00",
+        "file_updated_utc": "2027-01-02T14:45:26.844209+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -607,15 +607,15 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-02T14:26:13.335721+00:00",
+      "checked_utc": "2027-01-02T14:41:18.889240+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-02T14:26:15.182240+00:00",
+        "file_updated_utc": "2027-01-02T14:41:20.720958+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
       "days": 1,
       "albania_approx": 0,
-      "region_count": 3,
+      "region_count": 8,
       "detections": [
         {
           "source": "VIIRS_NOAA20_NRT",
@@ -650,6 +650,66 @@
           "confidence": "NOMINAL",
           "frp_mw": 1.21,
           "daynight": "N",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA21_NRT",
+          "satellite": "N21",
+          "latitude": 39.03096,
+          "longitude": 22.36028,
+          "acquisition_utc": "2027-01-02T12:18:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 6.82,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA21_NRT",
+          "satellite": "N21",
+          "latitude": 39.23662,
+          "longitude": 22.6871,
+          "acquisition_utc": "2027-01-02T12:18:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 6.96,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA21_NRT",
+          "satellite": "N21",
+          "latitude": 39.50571,
+          "longitude": 21.81731,
+          "acquisition_utc": "2027-01-02T12:18:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 5.74,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA21_NRT",
+          "satellite": "N21",
+          "latitude": 39.92161,
+          "longitude": 22.61776,
+          "acquisition_utc": "2027-01-02T12:18:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 3.28,
+          "daynight": "D",
+          "zone": "RAJON",
+          "classification": "THERMAL_ANOMALY"
+        },
+        {
+          "source": "VIIRS_NOAA21_NRT",
+          "satellite": "N21",
+          "latitude": 41.8699,
+          "longitude": 22.41113,
+          "acquisition_utc": "2027-01-02T12:18:00+00:00",
+          "confidence": "NOMINAL",
+          "frp_mw": 8.47,
+          "daynight": "D",
           "zone": "RAJON",
           "classification": "THERMAL_ANOMALY"
         }
