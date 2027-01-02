@@ -1,0 +1,78 @@
+{
+  "schema": "lre-health-international-news-v1",
+  "sources": {
+    "WHO": {
+      "check_utc": "2027-01-01T12:34:50.162394+00:00",
+      "connection": "OK"
+    },
+    "ECDC": {
+      "check_utc": "2027-01-01T18:39:40.091863+00:00",
+      "connection": "RATE_LIMITED"
+    }
+  },
+  "rows": [
+    {
+      "source": "ECDC",
+      "title": "Overview of respiratory virus epidemiology in the EU/EEA, week 50, 2026",
+      "date": "2026-12-21",
+      "zone": "EUROPE",
+      "url": "https://www.ecdc.europa.eu/en/public-health-events/2023-irv-00007/2026-12-21"
+    },
+    {
+      "source": "WHO",
+      "title": "Middle East respiratory syndrome (MERS) - China",
+      "date": "2026-12-20",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON638"
+    },
+    {
+      "source": "WHO",
+      "title": "Nipah virus infection-India",
+      "date": "2026-12-19",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON634"
+    },
+    {
+      "source": "WHO",
+      "title": "Yellow fever - WHO African Region",
+      "date": "2026-12-18",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON637"
+    },
+    {
+      "source": "WHO",
+      "title": "Mpox clade Ia-Germany",
+      "date": "2026-12-18",
+      "zone": "EUROPE",
+      "url": "https://www.who.int/2026-DON633"
+    },
+    {
+      "source": "WHO",
+      "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+      "date": "2026-12-18",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON636"
+    },
+    {
+      "source": "WHO",
+      "title": "WHO’s Global Public Health Intelligence Activities – 2025",
+      "date": "2026-12-15",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON635"
+    },
+    {
+      "source": "WHO",
+      "title": "Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo",
+      "date": "2026-12-04",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON632"
+    },
+    {
+      "source": "WHO",
+      "title": "Arboviral diseases (chikungunya, dengue, Zika) - Global",
+      "date": "2026-12-03",
+      "zone": "OTHER_GLOBAL",
+      "url": "https://www.who.int/2026-DON631"
+    }
+  ]
+}
