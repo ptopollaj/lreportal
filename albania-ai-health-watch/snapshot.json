@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T07:04:31.637843+00:00",
-  "master_utc": "2027-01-02T07:04:24.999040+00:00",
+  "utc": "2027-01-02T07:20:33.145051+00:00",
+  "master_utc": "2027-01-02T07:20:27.654013+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T07:04:31.637843+00:00",
-    "master_utc": "2027-01-02T07:04:24.999040+00:00",
-    "valid_until_utc": "2027-01-02T07:34:24.999040+00:00",
+    "utc": "2027-01-02T07:20:33.145051+00:00",
+    "master_utc": "2027-01-02T07:20:27.654013+00:00",
+    "valid_until_utc": "2027-01-02T07:50:27.654013+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -575,5 +575,217 @@
         "diarrhea_total": 4210
       }
     ]
+  },
+  "vaccination_history": {
+    "schema": "lre-health-ishp-vaccination-v1",
+    "status": "HISTORICAL_REPORT",
+    "source": "ISHP",
+    "source_url": "https://www.ishp.gov.al/wp-content/uploads/2026/08/Buletini-i-vaksinimit-ndaj-Grip-dhe-Covid-19_java-14-2026.pdf",
+    "measurement_type": "CUMULATIVE_REPORTED_DOSES_NOT_PERSONS",
+    "period": "2026-W14",
+    "week_end": "2026-04-05",
+    "quality": "REVIEW",
+    "national": {
+      "distributed": 280000,
+      "applied": 243172,
+      "percent_reported": 87
+    },
+    "territory": {
+      "expected_units": 36,
+      "units_valid": 36,
+      "complete": true,
+      "rows": [
+        {
+          "unit": "Shkodër",
+          "distributed": 14000,
+          "applied": 10989
+        },
+        {
+          "unit": "Malësi e Madhe",
+          "distributed": 3500,
+          "applied": 3490
+        },
+        {
+          "unit": "Pukë",
+          "distributed": 2500,
+          "applied": 2249
+        },
+        {
+          "unit": "Kukës",
+          "distributed": 4000,
+          "applied": 3951
+        },
+        {
+          "unit": "Has",
+          "distributed": 1500,
+          "applied": 1498
+        },
+        {
+          "unit": "Tropojë",
+          "distributed": 2000,
+          "applied": 1918
+        },
+        {
+          "unit": "Lezhë",
+          "distributed": 6000,
+          "applied": 5980
+        },
+        {
+          "unit": "Mirditë",
+          "distributed": 2500,
+          "applied": 2497
+        },
+        {
+          "unit": "Kurbin",
+          "distributed": 4500,
+          "applied": 3951
+        },
+        {
+          "unit": "Tiranë",
+          "distributed": 36000,
+          "applied": 31364
+        },
+        {
+          "unit": "Kavaje",
+          "distributed": 7000,
+          "applied": 5674
+        },
+        {
+          "unit": "Durrës",
+          "distributed": 17000,
+          "applied": 13881
+        },
+        {
+          "unit": "Krujë",
+          "distributed": 6000,
+          "applied": 4931
+        },
+        {
+          "unit": "Dibër",
+          "distributed": 6000,
+          "applied": 5809
+        },
+        {
+          "unit": "Bulqizë",
+          "distributed": 3500,
+          "applied": 2438
+        },
+        {
+          "unit": "Mat",
+          "distributed": 3800,
+          "applied": 2953
+        },
+        {
+          "unit": "Fier",
+          "distributed": 27600,
+          "applied": 27562
+        },
+        {
+          "unit": "Mallakastër",
+          "distributed": 2900,
+          "applied": 2848
+        },
+        {
+          "unit": "Lushnjë",
+          "distributed": 22000,
+          "applied": 15613
+        },
+        {
+          "unit": "Vlorë",
+          "distributed": 18500,
+          "applied": 15759
+        },
+        {
+          "unit": "Delvinë",
+          "distributed": 3450,
+          "applied": 1997
+        },
+        {
+          "unit": "Sarandë",
+          "distributed": 4800,
+          "applied": 4315
+        },
+        {
+          "unit": "Gjirokastër",
+          "distributed": 7500,
+          "applied": 6488
+        },
+        {
+          "unit": "Përmet",
+          "distributed": 3450,
+          "applied": 3027
+        },
+        {
+          "unit": "Tepelenë",
+          "distributed": 3000,
+          "applied": 2577
+        },
+        {
+          "unit": "Korçë",
+          "distributed": 11000,
+          "applied": 10933
+        },
+        {
+          "unit": "Pogradec",
+          "distributed": 6330,
+          "applied": 6259
+        },
+        {
+          "unit": "Devoll",
+          "distributed": 2500,
+          "applied": 2396
+        },
+        {
+          "unit": "Kolonjë",
+          "distributed": 1500,
+          "applied": 1448
+        },
+        {
+          "unit": "Berat",
+          "distributed": 11000,
+          "applied": 10582
+        },
+        {
+          "unit": "Kuçove",
+          "distributed": 3500,
+          "applied": 3414
+        },
+        {
+          "unit": "Skrapar",
+          "distributed": 3500,
+          "applied": 3500
+        },
+        {
+          "unit": "Elbasan",
+          "distributed": 16000,
+          "applied": 11067
+        },
+        {
+          "unit": "Peqin",
+          "distributed": 3000,
+          "applied": 2556
+        },
+        {
+          "unit": "Gramsh",
+          "distributed": 3500,
+          "applied": 3494
+        },
+        {
+          "unit": "Librazhd",
+          "distributed": 3500,
+          "applied": 2584
+        }
+      ],
+      "sum_valid_rows": {
+        "distributed": 278330,
+        "applied": 241992
+      },
+      "table_total_reported": {
+        "distributed": 278330,
+        "applied": 241992
+      },
+      "national_differs_from_rows": true,
+      "reported_table_differs_from_rows": false
+    }
   }
 }
