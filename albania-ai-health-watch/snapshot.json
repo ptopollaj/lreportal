@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T07:49:35.860496+00:00",
-  "master_utc": "2027-01-02T07:49:31.008017+00:00",
+  "utc": "2027-01-02T08:04:50.086247+00:00",
+  "master_utc": "2027-01-02T08:04:45.377370+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T07:49:35.860496+00:00",
-    "master_utc": "2027-01-02T07:49:31.008017+00:00",
-    "valid_until_utc": "2027-01-02T08:19:31.008017+00:00",
+    "utc": "2027-01-02T08:04:50.086247+00:00",
+    "master_utc": "2027-01-02T08:04:45.377370+00:00",
+    "valid_until_utc": "2027-01-02T08:34:45.377370+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -103,14 +103,14 @@
     "air_index": {
       "status": "MODEL_AVAILABLE",
       "method": "PROVIDER_EUROPEAN_AQI_MODEL",
-      "model_hour_utc": "2027-01-02T07:00:00+00:00",
-      "valid_until_utc": "2027-01-02T08:00:00+00:00",
+      "model_hour_utc": "2027-01-02T08:00:00+00:00",
+      "valid_until_utc": "2027-01-02T09:00:00+00:00",
       "points_valid": 15,
       "points_configured": 15,
       "rows": [
         {
           "city": "TIRANA",
-          "aqi": 22,
+          "aqi": 24,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -121,14 +121,14 @@
         },
         {
           "city": "DURRES",
-          "aqi": 20,
-          "category": "GOOD",
-          "label": "E mirë",
+          "aqi": 23,
+          "category": "FAIR",
+          "label": "E kënaqshme",
           "dominant_pollutants": [
             "O3"
           ],
-          "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
-          "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
         },
         {
           "city": "SHKODER",
@@ -143,14 +143,15 @@
         },
         {
           "city": "ELBASAN",
-          "aqi": 21,
-          "category": "FAIR",
-          "label": "E kënaqshme",
+          "aqi": 19,
+          "category": "GOOD",
+          "label": "E mirë",
           "dominant_pollutants": [
-            "PM2.5"
+            "PM2.5",
+            "O3"
           ],
-          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
-          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
+          "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
+          "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
         },
         {
           "city": "KORCE",
@@ -165,51 +166,53 @@
         },
         {
           "city": "VLORE",
+          "aqi": 24,
+          "category": "FAIR",
+          "label": "E kënaqshme",
+          "dominant_pollutants": [
+            "O3"
+          ],
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
+        },
+        {
+          "city": "FIER",
           "aqi": 18,
           "category": "GOOD",
           "label": "E mirë",
           "dominant_pollutants": [
+            "PM2.5",
             "O3"
           ],
           "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
           "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
         },
         {
-          "city": "FIER",
-          "aqi": 21,
+          "city": "BERAT",
+          "aqi": 23,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
-            "PM2.5"
+            "O3"
           ],
           "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
           "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
         },
         {
-          "city": "BERAT",
-          "aqi": 19,
-          "category": "GOOD",
-          "label": "E mirë",
-          "dominant_pollutants": [
-            "PM2.5"
-          ],
-          "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
-          "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
-        },
-        {
           "city": "GJIROKASTER",
-          "aqi": 19,
+          "aqi": 18,
           "category": "GOOD",
           "label": "E mirë",
           "dominant_pollutants": [
-            "PM2.5"
+            "PM2.5",
+            "O3"
           ],
           "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
           "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
         },
         {
           "city": "KUKES",
-          "aqi": 28,
+          "aqi": 29,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -231,7 +234,7 @@
         },
         {
           "city": "LEZHE",
-          "aqi": 23,
+          "aqi": 26,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -242,7 +245,7 @@
         },
         {
           "city": "SARANDE",
-          "aqi": 15,
+          "aqi": 18,
           "category": "GOOD",
           "label": "E mirë",
           "dominant_pollutants": [
@@ -253,18 +256,7 @@
         },
         {
           "city": "PATOS",
-          "aqi": 19,
-          "category": "GOOD",
-          "label": "E mirë",
-          "dominant_pollutants": [
-            "PM2.5"
-          ],
-          "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
-          "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
-        },
-        {
-          "city": "BULQIZE",
-          "aqi": 20,
+          "aqi": 18,
           "category": "GOOD",
           "label": "E mirë",
           "dominant_pollutants": [
@@ -272,6 +264,17 @@
           ],
           "general_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë.",
           "sensitive_advice": "Mund të vazhdoni aktivitetet e zakonshme jashtë."
+        },
+        {
+          "city": "BULQIZE",
+          "aqi": 22,
+          "category": "FAIR",
+          "label": "E kënaqshme",
+          "dominant_pollutants": [
+            "O3"
+          ],
+          "general_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur.",
+          "sensitive_advice": "Vazhdoni aktivitetet e zakonshme në mjedis të hapur."
         }
       ]
     }
