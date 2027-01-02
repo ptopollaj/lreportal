@@ -1,15 +1,15 @@
 {
   "schema": "lre-risk-public-v1",
-  "generated_utc": "2027-01-01T23:58:02.399040+00:00",
+  "generated_utc": "2027-01-02T00:13:03.604617+00:00",
   "sources_normalized": 6,
   "sources_configured": 6,
   "sources": {
     "GDACS": {
       "status": "API_OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T23:53:33.143760+00:00",
+      "checked_utc": "2027-01-02T00:08:43.423045+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T23:53:36.543535+00:00",
+        "file_updated_utc": "2027-01-02T00:08:46.013808+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -63,9 +63,9 @@
     "USGS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T23:56:57.305263+00:00",
+      "checked_utc": "2027-01-02T00:11:58.426327+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T23:56:57.777129+00:00",
+        "file_updated_utc": "2027-01-02T00:11:58.936639+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -93,9 +93,9 @@
     "EMSC": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T23:56:58.492648+00:00",
+      "checked_utc": "2027-01-02T00:11:59.601387+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T23:56:58.846359+00:00",
+        "file_updated_utc": "2027-01-02T00:12:00.035996+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
@@ -633,29 +633,16 @@
     "NASA_FIRMS": {
       "status": "OK",
       "normalization_status": "OK",
-      "checked_utc": "2027-01-01T23:55:32.818441+00:00",
+      "checked_utc": "2027-01-02T00:10:38.552126+00:00",
       "quality": {
-        "file_updated_utc": "2027-01-01T23:55:34.874794+00:00",
+        "file_updated_utc": "2027-01-02T00:10:40.415887+00:00",
         "file_freshness": "RECENT",
         "read_status": "OK"
       },
       "days": 1,
       "albania_approx": 0,
-      "region_count": 1,
-      "detections": [
-        {
-          "source": "VIIRS_NOAA20_NRT",
-          "satellite": "N20",
-          "latitude": 42.01542,
-          "longitude": 21.46377,
-          "acquisition_utc": "2027-01-01T00:32:00+00:00",
-          "confidence": "NOMINAL",
-          "frp_mw": 1.08,
-          "daynight": "N",
-          "zone": "RAJON",
-          "classification": "THERMAL_ANOMALY"
-        }
-      ]
+      "region_count": 0,
+      "detections": []
     },
     "CAMS": {
       "status": "OK",
