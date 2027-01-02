@@ -1,12 +1,12 @@
 {
   "schema": "lre-health-public-v2",
-  "utc": "2027-01-02T13:52:44.167205+00:00",
-  "master_utc": "2027-01-02T13:52:41.840968+00:00",
+  "utc": "2027-01-02T14:02:53.493246+00:00",
+  "master_utc": "2027-01-02T14:02:49.592127+00:00",
   "advisory": {
     "schema": "lre-health-public-advisory-v1",
-    "utc": "2027-01-02T13:52:44.167205+00:00",
-    "master_utc": "2027-01-02T13:52:41.840968+00:00",
-    "valid_until_utc": "2027-01-02T14:22:41.840968+00:00",
+    "utc": "2027-01-02T14:02:53.493246+00:00",
+    "master_utc": "2027-01-02T14:02:49.592127+00:00",
+    "valid_until_utc": "2027-01-02T14:32:49.592127+00:00",
     "snapshot_current": true,
     "status": "ADVISORY_READY",
     "official_alert_status": "NOT_VERIFIED",
@@ -103,8 +103,8 @@
     "air_index": {
       "status": "MODEL_AVAILABLE",
       "method": "PROVIDER_EUROPEAN_AQI_MODEL",
-      "model_hour_utc": "2027-01-02T13:00:00+00:00",
-      "valid_until_utc": "2027-01-02T14:00:00+00:00",
+      "model_hour_utc": "2027-01-02T14:00:00+00:00",
+      "valid_until_utc": "2027-01-02T15:00:00+00:00",
       "points_valid": 15,
       "points_configured": 15,
       "rows": [
@@ -132,7 +132,7 @@
         },
         {
           "city": "SHKODER",
-          "aqi": 24,
+          "aqi": 27,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -143,7 +143,7 @@
         },
         {
           "city": "ELBASAN",
-          "aqi": 30,
+          "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -154,7 +154,7 @@
         },
         {
           "city": "KORCE",
-          "aqi": 33,
+          "aqi": 32,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -176,7 +176,7 @@
         },
         {
           "city": "FIER",
-          "aqi": 29,
+          "aqi": 28,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -187,7 +187,7 @@
         },
         {
           "city": "BERAT",
-          "aqi": 31,
+          "aqi": 30,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -198,7 +198,7 @@
         },
         {
           "city": "GJIROKASTER",
-          "aqi": 29,
+          "aqi": 27,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -209,7 +209,7 @@
         },
         {
           "city": "KUKES",
-          "aqi": 30,
+          "aqi": 29,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -242,7 +242,7 @@
         },
         {
           "city": "SARANDE",
-          "aqi": 28,
+          "aqi": 26,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -253,7 +253,7 @@
         },
         {
           "city": "PATOS",
-          "aqi": 30,
+          "aqi": 29,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -264,7 +264,7 @@
         },
         {
           "city": "BULQIZE",
-          "aqi": 32,
+          "aqi": 31,
           "category": "FAIR",
           "label": "E kënaqshme",
           "dominant_pollutants": [
@@ -869,15 +869,15 @@
   "transparency": {
     "schema": "lre-health-transparency-v1",
     "status": "OBSERVED",
-    "observed_utc": "2027-01-02T13:52:41.898867+00:00",
+    "observed_utc": "2027-01-02T14:02:43.976849+00:00",
     "interval_seconds": 60,
     "local_read": "OK",
     "public_read": "OK",
-    "snapshot_difference_seconds": 607.892,
+    "snapshot_difference_seconds": 306.128,
     "master_matches": {
-      "count": 9,
-      "min_seconds": 60.27,
-      "mean_seconds": 60.344,
+      "count": 10,
+      "min_seconds": 0.0,
+      "mean_seconds": 54.31,
       "max_seconds": 60.472,
       "gaps": 0
     },
