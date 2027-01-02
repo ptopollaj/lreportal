@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ALBANIA AI RISK WATCH — prototip edukativ LRE. Vëzhgim i të dhënave publike për Shqipërinë.">
+<title>ALBANIA AI RISK WATCH | LRE 2027</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap head">
+<div><a class="back" href="../">← LRE PORTAL</a><h1>ALBANIA AI RISK WATCH</h1><p>LRE 2027 · National Dashboard Online V1.0</p></div>
+<div class="headright"><span class="pill">VERSION PUBLIK · VETËM LEXIM</span><p id="snapshotTime">Duke ngarkuar të dhënat…</p><p class="muted" id="snapshotAge" aria-live="polite">—</p></div>
+</div>
+</header>
+<nav class="wrap" aria-label="Seksionet"><div class="tabs">
+<button data-tab="overview" class="selected" aria-pressed="true">PËRMBLEDHJE</button>
+<button data-tab="earthquakes" aria-pressed="false">TËRMETET</button>
+<button data-tab="hydrology" aria-pressed="false">HIDROLOGJIA</button>
+<button data-tab="fires" aria-pressed="false">ZJARRET</button>
+<button data-tab="air" aria-pressed="false">CILËSIA E AJRIT</button>
+<button data-tab="sources" aria-pressed="false">STATUSI I BURIMEVE</button>
+<button id="refresh" class="refresh">↻ Përditëso</button>
+</div></nav>
+<main class="wrap">
+<div class="notice" id="dataNotice" role="status">Po lexohet snapshot-i publik.</div>
+<div class="notice safety"><strong>Prototip edukativ dhe analitik.</strong> Nuk është sistem zyrtar alarmi dhe nuk parashikon tërmete. Për vendime sigurie ndiqni institucionet përgjegjëse. Mungesa e ngjarjeve nuk nënkupton mungesë rreziku.</div>
+<section id="overview" class="view">
+<div class="kpis" id="kpis"></div>
+<div class="card">
+<div class="card-head"><div><h2>Harta kombëtare e monitorimit</h2><p>Pikat e snapshot-it të publikuar, jo të dhëna të drejtpërdrejta.</p></div></div>
+<div class="filters" id="mapFilters">
+<label><input type="checkbox" data-layer="quake" checked><i class="dot quake"></i> Tërmete</label>
+<label><input type="checkbox" data-layer="hydro" checked><i class="dot hydro"></i> Hidrologji <span class="muted">(vjollcë: mbi Q2)</span></label>
+<label><input type="checkbox" data-layer="fire" checked><i class="dot fire"></i> Anomali termike</label>
+<label><input type="checkbox" data-layer="air" checked><i class="dot air"></i> Cilësia e ajrit</label>
+</div>
+<div id="map" aria-label="Hartë e pikave monitoruese"></div>
+<p class="small muted" id="mapnote">Shënuesit bazohen në koordinatat e burimeve; disa pika mbivendosen. Klikoni një pikë për hollësi.</p>
+</div>
+<div class="card"><h2>Gjendja e gjashtë burimeve</h2><div id="overviewSources" class="source-grid"></div></div>
+</section>
+<section id="earthquakes" class="view" hidden>
+<div class="card"><h2>Aktiviteti sizmik</h2><p>Dy katalogë të pavarur. Numrat nuk mblidhen; ngjarjet mund të përputhen. Të dhënat mund të rishikohen.</p><div id="quakeCards" class="mini-grid"></div><h3>USGS — ngjarjet e disponueshme</h3><div id="usgsTable"></div><h3>EMSC — detajet e fundit të disponueshme</h3><p class="muted small">Numri i rreshtave në tabelë mund të jetë më i vogël se numri i ngjarjeve të katalogut.</p><div id="emscTable"></div></div>
+</section>
+<section id="hydrology" class="view" hidden>
+<div class="card"><h2>Hidrologjia · Copernicus GloFAS</h2><p id="hydroMeta"></p><div id="hydroCards" class="mini-grid"></div><div class="notice">Q2, Q5 dhe Q20 janë pragje modelore të prurjes; tejkalimi nuk është probabilitet përmbytjeje apo alarm. Stacione që ndajnë të njëjtën qelizë modelore nuk janë vëzhgime të pavarura.</div><h3>Prurja maksimale / Q2 (%)</h3><p class="muted small">Vija e verdhë: Q2 = 100%. Vjollcë: mbi prag.</p><div id="hydroBars"></div><h3>Stacionet dhe pragjet</h3><div id="hydroTable"></div><h3>Intervalet e tejkalimit të disponueshme</h3><p class="muted small">Fundi UTC i intervalit 24-orësh. Kjo tabelë nuk është seria e plotë 15-ditore.</p><div id="intervalTable"></div></div>
+</section>
+<section id="fires" class="view" hidden>
+<div class="card"><h2>NASA FIRMS · Anomali termike</h2><p>VIIRS NRT. Një anomali termike nuk është konfirmim i një zjarri pyjor. Klasifikimi për Shqipërinë është orientues.</p><div id="fireCards" class="mini-grid"></div><div id="fireTable"></div></div>
+<div class="card"><h2>GDACS · Ngjarjet e raportuara</h2><p>Aktiviteti sipas burimit në snapshot; ngjarjet historike nuk janë aktive.</p><div id="gdacsCards" class="mini-grid"></div><div id="gdacsTable"></div></div>
+</section>
+<section id="air" class="view" hidden>
+<div class="card"><h2>Cilësia e ajrit · CAMS Europe</h2><p>Vlerësime të modelit Copernicus CAMS përmes Open-Meteo, jo matje në tokë.</p><p id="airMeta" class="muted"></p><label for="airSelect">Parametri</label><select id="airSelect"><option value="PM2_5">PM2.5</option><option value="PM10">PM10</option><option value="NO2">NO₂</option><option value="SO2">SO₂</option><option value="CO">CO</option><option value="O3">O₃</option></select><div id="airCards" class="mini-grid"></div><div id="airBars"></div><h3>Tabela e pikave</h3><div id="airTable"></div></div>
+</section>
+<section id="sources" class="view" hidden>
+<div class="card"><h2>Gjendja e burimeve në snapshot</h2><p>Gjendja e normalizimit nuk konfirmon saktësinë e burimit. Freskia e skedarëve llogaritet në kohën e snapshot-it; kontrolloni gjithmonë edhe moshën e publikimit.</p><div id="sourceTable"></div><p class="muted">Ky version nuk ka akses te proceset Windows ose te serveri lokal. Funksionet administrative dhe pyetjet AI mbeten lokale. Raportet AI mund të publikohen më vonë pas verifikimit njerëzor.</p></div>
+<div class="card"><h2>Burimet dhe atribuimi</h2>
+<ul class="credits">
+<li><a href="https://www.gdacs.org/" target="_blank" rel="noopener">Global Disaster Awareness and Coordination System (GDACS)</a> · <a href="https://www.gdacs.org/About/termofuse.aspx">Kushtet e përdorimit</a></li>
+<li><a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">U.S. Geological Survey (USGS)</a> · katalogu sizmik</li>
+<li><a href="https://www.seismicportal.eu/" target="_blank" rel="noopener">EMSC-CSEM SeismicPortal</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; të dhënat janë përzgjedhur e normalizuar nga LRE.</li>
+<li><a href="https://ewds.climate.copernicus.eu/datasets/cems-glofas-forecast?tab=overview" target="_blank" rel="noopener">Copernicus Emergency Management Service – GloFAS</a> · Contains modified Copernicus Emergency Management Service information (<span id="creditYear">2026</span>). <a href="https://cds.climate.copernicus.eu/licences/cems-floods">CEMS-FLOODS datasets licence</a>.</li>
+<li><a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA LANCE / EOSDIS FIRMS</a> · VIIRS Near Real-Time.</li>
+<li><a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noopener">Copernicus CAMS Europe</a> nëpërmjet <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; të dhënat janë përzgjedhur e normalizuar nga LRE. Contains modified Copernicus Atmosphere Monitoring Service information (<span id="airCreditYear">2026</span>).</li>
+</ul>
+</div></section>
+<noscript><div class="notice">Aktivizoni JavaScript për të lexuar tabelat dhe hartën.</div></noscript>
+</main>
+<footer class="wrap"><a href="../">LRE PORTAL</a><span>LABORATORI RINOR I ELEKTRONIKËS · LRE 2027</span><span>Versioni publik V1.0</span></footer>
+</body></html>
