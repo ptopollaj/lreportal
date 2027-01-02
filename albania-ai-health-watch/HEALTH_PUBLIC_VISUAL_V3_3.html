@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="sq" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LRE 2027 – informacion vizual dhe këshilla për shëndetin publik.">
+<title>Albania AI Health Watch | Visual V3.3</title>
+<style>
+:root{color-scheme:light;--bg:#f1f5f7;--panel:#fff;--ink:#183344;--muted:#506673;--line:#d6e2e7;--accent:#075e70;--soft:#e8f2f3;--warn:#8b5608;--warnbg:#fff3da;--map:#d9e7e8;--land:#edf3ef;--shadow:0 4px 22px #2749520b}
+html[data-theme=risk]{color-scheme:dark;--bg:#101f2b;--panel:#192e3e;--ink:#e9f5fa;--muted:#b8ccd5;--line:#3c5565;--accent:#8ae0e3;--soft:#203e4b;--warn:#ffdb94;--warnbg:#3c3221;--map:#173442;--land:#446057;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}a{color:var(--accent);text-underline-offset:3px}button,select{font:inherit;color:var(--ink);min-height:44px;padding:9px 13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #297fbe;outline-offset:3px}button:disabled{opacity:.65;cursor:wait}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}header{background:var(--panel);border-bottom:1px solid var(--line)}.head{display:flex;gap:18px;align-items:center;justify-content:space-between;padding-top:19px;padding-bottom:16px;flex-wrap:wrap}.identity{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:13px;background:#087687;display:grid;place-items:center;flex:none}.brand{font-weight:800;color:var(--accent);font-size:clamp(19px,2.5vw,25px);line-height:1.16}.sub{color:var(--muted);font-size:13px}.controls{display:flex;flex-wrap:wrap;gap:8px}.controls a{align-self:center;font-size:14px}nav{display:flex;gap:20px;flex-wrap:wrap;padding:0 0 15px}nav a{font-weight:650;font-size:14px;text-decoration:none;min-height:32px;display:flex;align-items:center}main{padding-top:24px!important;padding-bottom:30px!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,35px);line-height:1.18;letter-spacing:-.025em}h2{font-size:23px;line-height:1.25}h3{font-size:18px;line-height:1.3}.muted,small{color:var(--muted)}.intro{margin:0 0 15px}.intro p{margin:5px 0 0;color:var(--muted)}.status{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border:1px solid var(--line);border-left:5px solid #cf8c24;border-radius:12px;background:var(--warnbg);margin-bottom:22px}.status .symbol{font-weight:bold;font-size:20px;color:var(--warn);border:2px solid currentColor;width:30px;height:30px;flex:none;border-radius:50%;text-align:center;line-height:26px}.status strong{color:var(--warn);display:block}.status p{font-size:14px}.status .time{font-size:12px;margin-top:5px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:21px;margin-bottom:22px;scroll-margin-top:10px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}.section-head p{font-size:14px;margin-top:4px}.coverage{background:var(--soft);padding:8px 12px;border-radius:9px;font-size:14px;font-weight:700;white-space:nowrap}.air-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}.map-side,.detail-side{min-width:0}.map-box{border:1px solid var(--line);background:var(--map);border-radius:12px;overflow:hidden;position:relative}.map-box svg{width:100%;height:auto;display:block;max-height:505px}.map-note{font-size:12px;padding:6px 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted)}.map-label{font-size:12px;fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round}.map-dot{cursor:pointer}.map-dot circle{transition:r .2s,fill .3s;stroke:#fff;stroke-width:2}.map-dot.selected circle{stroke:#143542;stroke-width:3;r:12}.map-dot:hover circle{r:12}.legend{display:flex;gap:7px 12px;flex-wrap:wrap;margin:12px 0;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{display:inline-block;flex:none;height:12px;width:12px;border-radius:3px;border:1px solid #0002}.detail-side label{display:block;font-weight:700;margin:0 0 6px}.detail-side select{width:100%;margin-bottom:10px}.advice-box{margin:10px 0;padding:12px;background:var(--soft);border-radius:10px}.advice-box h3{font-size:15px;margin-bottom:3px}.advice-box p{font-size:14px}.advice-box.sensitive{border:1px solid var(--line);background:var(--panel)}.model-label{font-size:13px;line-height:1.45;color:var(--muted);margin-top:12px}.summary{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.summary-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.summary-head strong{font-size:16px}.stackbar{display:flex;height:16px;overflow:hidden;border-radius:8px;background:var(--map);margin:9px 0}.stackbar div{transition:width .35s}.counts{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}.counts b{font-size:18px}.citygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:13px}.citygrid button{min-width:0;font-size:13px;text-align:left;padding:8px;display:flex;align-items:center;gap:6px;justify-content:space-between}.citygrid button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}.cityname{overflow-wrap:anywhere}.citygrid b{white-space:nowrap}.citygrid .swatch{width:8px;height:16px}.edu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.edu{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);min-width:0;scroll-margin-top:10px}.edu h3{margin-bottom:6px}.state{display:inline-block;color:var(--warn);background:var(--warnbg);padding:5px 9px;border-radius:7px;font-weight:700;font-size:12px;margin-bottom:10px}.state.info{color:var(--accent);background:var(--soft)}.diagram{width:100%;height:auto;background:var(--soft);border-radius:10px;display:block;margin:5px 0 9px}.diagram text{fill:var(--ink);font-size:11px;font-weight:650;stroke:none}.diagram .shape{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}.diagram .dash{stroke-dasharray:5 6;animation:flow 2s linear infinite}.diagram .accent{fill:var(--accent)}@keyframes flow{to{stroke-dashoffset:-22}}.message{font-size:14px;margin:8px 0}.tips{list-style:none;display:grid;gap:8px;padding:0;margin:12px 0}.tips li{display:flex;font-size:14px;gap:8px;align-items:flex-start}.tips li:before{content:"✓";color:var(--accent);font-weight:800}.refs{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px;font-size:13px}.sources{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}.sources a{display:block;padding:8px 12px;border-radius:8px;border:1px solid var(--line);text-decoration:none}.footer{font-size:13px;color:var(--muted);padding:5px 0 10px}.no-data{padding:15px;border-radius:10px;background:var(--soft);font-weight:650}.mini{font-size:12px;color:var(--muted);margin:4px 0}details summary{cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0}
+@media(max-width:850px){.air-grid{grid-template-columns:1fr 1fr;gap:12px}.edu-grid{grid-template-columns:1fr}.edu{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.edu h3,.edu .state,.edu .message,.edu .refs{grid-column:1/-1}.edu .diagram{align-self:start}.citygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:610px){.wrap{padding-left:13px;padding-right:13px}.head{gap:10px}.brand{font-size:19px}.logo{width:42px;height:42px}nav{gap:4px 14px}.air-grid,.edu{display:block}.panel{padding:14px}.detail-side{margin-top:17px}.citygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.map-box svg{max-height:400px}.status{padding:12px}.edu .diagram{max-width:360px;margin:8px auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.comparison{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.comparison h3{font-size:21px;margin:0 0 4px}
+.comparison .compare-meta{font-size:13px;color:var(--muted);margin-bottom:9px}
+.compare-chart{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:3px 4px 0}
+.compare-chart svg{display:block;width:100%;min-width:810px;height:auto}
+.xy-tick{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.xy-band-label{fill:var(--ink);font-size:12px;font-weight:650}
+.xy-value{fill:var(--ink);font-size:13px;font-weight:800;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round;font-variant-numeric:tabular-nums}
+.xy-city{fill:var(--ink);font-size:12px;font-weight:650}
+.xy-line{stroke:var(--accent);stroke-width:2.2;fill:none;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.xy-hit{cursor:pointer}
+.xy-hit:focus-visible{outline:none}
+.xy-hit[aria-pressed=true] .xy-point,.xy-hit:focus-visible .xy-point,.xy-hit:hover .xy-point{stroke:var(--ink);stroke-width:3}
+.xy-hit[aria-pressed=true] .xy-city,.xy-hit:focus-visible .xy-city{fill:var(--accent);font-weight:800;text-decoration:underline}
+.compare-chart-caption{font-size:12px;color:var(--muted);margin-top:8px}
+.mobile-scroll-note{display:none}
+@media(max-width:810px){.mobile-scroll-note{display:block;color:var(--muted);font-size:12px;margin:4px 0}}
+
+.air-grid{grid-template-columns:1.12fr 1fr;gap:20px;align-items:start}
+.map-box svg{max-height:365px;min-height:0}
+.map-dot .map-point{stroke:#fff;stroke-width:1.5;transition:stroke-width .2s}
+.map-dot.selected .map-point,.map-dot:hover .map-point,.map-dot:focus-visible .map-point{r:5.5;stroke:#173344;stroke-width:2.6}
+.map-dot.selected .map-callout,.map-dot:focus-visible .map-callout,.map-dot:hover .map-callout{stroke:var(--accent);stroke-width:1.5;fill-opacity:1}
+.map-city-name{fill:var(--ink);font-size:12.5px;font-weight:650;pointer-events:none}
+.map-aqi-value{font-weight:800;pointer-events:none;font-variant-numeric:tabular-nums}
+.city-status{background:var(--soft);border-radius:10px;padding:10px 12px;margin:5px 0 10px}
+.city-status-heading{display:flex;gap:8px;align-items:center;font-size:18px}
+.city-status .mini{margin:4px 0 0}
+.detail-side .summary{margin-top:13px;padding-top:12px}
+.detail-side .summary-head{gap:4px}
+.detail-side .summary-head span{font-size:13px}
+.detail-side .model-label{margin-top:6px}
+@media(max-width:610px){.air-grid{display:block}.map-box svg{max-height:none}.map-city-name{font-size:13px}.detail-side{margin-top:10px}}
+</style>
+</head><body>
+<header><div class="wrap"><div class="head"><div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38"><path d="M24 5L40 12V24C40 33 31 40 24 43C17 40 8 33 8 24V12Z" fill="none" stroke="white" stroke-width="2.5"/><path d="M11 24H18L21 17L26 31L30 24H37" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><div class="brand">ALBANIA AI HEALTH WATCH</div><div class="sub">LRE 2027 · Portali publik · V3.3</div></div></div><div class="controls"><a href="../">← LRE Portal</a><button id="theme" type="button">Pamje e errët</button><button id="refresh" type="button">Rifresko ↻</button></div></div><nav aria-label="Kategoritë"><a href="#air">Cilësia e ajrit</a><a href="#respiratory">Infeksionet respiratore</a><a href="#food">Ushqimi dhe uji</a><a href="#vaccination">Vaksinimi</a><a href="#sources">Burimet</a></nav></div></header>
+<main class="wrap"><div class="intro"><h1>Informohu. Parandalo. Mbrohu.</h1><p>Shëndeti publik në Shqipëri – gjendja e dokumentuar dhe masat parandaluese.</p></div>
+<section class="status" aria-live="polite"><div class="symbol" aria-hidden="true">i</div><div><strong id="headline">Duke kontrolluar informacionin…</strong><p id="description">Alarmet zyrtare nuk verifikohen nga ky prototip.</p><p id="updated" class="time"></p></div></section>
+<section id="air" class="panel"><div class="section-head"><div><h2>Cilësia e ajrit në qytete</h2><p id="airtime" class="muted">Indeksi europian AQI, vlerësim modelor</p></div><div class="coverage" id="coverage">Duke kontrolluar…</div></div><div class="air-grid"><div class="map-side"><div class="map-box"><svg id="map" viewBox="0 0 446 380" role="group" aria-label="Skemë e Shqipërisë me 15 qytete dhe vlerat e indeksit AQI. Zgjidhni qytetin për këshilla."><path d="M0 0H446V380H0Z" fill="var(--map)"/><path id="land" fill="var(--land)" stroke="#829e9a" stroke-width="1.5"/><g id="dots"></g></svg><div class="map-note">Indeksi i Cilësisë së Ajrit (AQI) · skemë orientuese, jo matje lokale.</div></div><div id="legend" class="legend"></div></div>
+<div class="detail-side"><label for="aqi-city">Zgjidh qytetin tënd</label><select id="aqi-city"></select><div id="city-result" aria-live="polite"></div><div class="summary" id="summary"></div></div></div><section class="comparison" id="comparison" aria-labelledby="compare-title"><h3 id="compare-title">Cilësia e ajrit (AQI) – krahasimi i 15 qyteteve</h3><p class="compare-meta" id="compare-meta"></p><p class="mobile-scroll-note">Rrëshqitni grafikun majtas ose djathtas për të parë të gjitha qytetet.</p><div id="citygrid" class="compare-chart" aria-label="Grafik XY krahasues i indeksit AQI sipas qyteteve" tabindex="0"></div><p class="compare-chart-caption">Vijat horizontale në 20, 40, 60, 80 dhe 100 janë kufijtë e kategorive të indeksit modelor AQI (jo kufij ligjorë të përqendrimit të ndotësve). <a href="https://open-meteo.com/en/docs/air-quality-api">Burimi i shkallës AQI</a>. Vija lidh qytetet vetëm për krahasim, jo për të treguar një tendencë kohore apo gjeografike. Klikoni në një pikë për hollësi.</p></section><p class="model-label">Burimi: Open-Meteo / CAMS (model atmosferik, rreth 11 km). Jo matje lokale, jo indeks zyrtar EEA dhe jo alarm zyrtar. <a href="https://airindex.eea.europa.eu/AQI/">Shkalla dhe këshillat EEA</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Metoda e të dhënave</a>.</p><details><summary>Çfarë nënkupton AQI?</summary><p class="message">AQI (Indeksi i Cilësisë së Ajrit) është një tregues pa njësi matëse. Ai përmbledh cilësinë e ajrit në gjashtë kategori. Numri më i lartë tregon kategori më të dobët. Për informacionin e plotë shihni burimet më sipër.</p></details></section>
+<div class="section-head"><h2>Si të mbrohemi?</h2></div><div class="edu-grid" id="cards"></div>
+<section class="panel" id="sources"><h2>Burimet zyrtare</h2><div class="sources"><a href="https://www.ishp.gov.al/">ISHP</a><a href="https://www.who.int/">WHO</a><a href="https://www.ecdc.europa.eu/">ECDC</a><a href="https://airindex.eea.europa.eu/AQI/">EEA</a><a href="https://webgate.ec.europa.eu/rasff-window/screen/search">RASFF</a></div></section><footer class="footer">Laboratori Rinor i Elektronikës · Prototip informues. Këshillat nuk janë diagnoza, udhëzime individuale apo alarme zyrtare. Mungesa e informacionit nuk nënkupton mungesë rreziku. Për çështje personale shëndetësore kontaktoni profesionistët e shëndetësisë; për paralajmërime ndiqni autoritetet kompetente.</footer><noscript><p>Kërkohet JavaScript për të dhënat e përditësuara. Përdorni burimet zyrtare.</p></noscript></main><script>
+"use strict";
+const BASELINE=[{"id": "respiratory", "title": "Infeksionet respiratore", "state": "CURRENT_UNVERIFIED", "message": "Gjendja aktuale në Shqipëri nuk konfirmohet nga ky informacion.", "actions": ["Lani duart rregullisht dhe mbuloni gojën e hundën kur kolliteni ose teshtini.", "Kur jeni të sëmurë, qëndroni në shtëpi nëse është e mundur dhe shmangni kontaktet e afërta.", "Ajrosni ambientet kur kushtet e jashtme e lejojnë.", "Për vaksinimin dhe mbrojtjen e personave më të ndjeshëm, këshillohuni me mjekun."], "references": [{"name": "ECDC • Masat parandaluese", "url": "https://www.ecdc.europa.eu/en/news-events/protect-yourself-and-others-during-cold-season"}, {"name": "ISHP • Buletinet ALERT", "url": "https://www.ishp.gov.al/alerte/"}], "period": null}, {"id": "food", "title": "Ushqimi dhe uji", "state": "CURRENT_UNVERIFIED", "message": "Këshilla të përgjithshme. Nuk është konfirmuar një njoftim aktiv për produkte ushqimore në këtë sistem.", "actions": ["Mbani pastër duart dhe mjetet e kuzhinës.", "Ndani ushqimet e pagatuara nga ato të gatuara.", "Gatuani plotësisht dhe ruani ushqimet në temperatura të sigurta.", "Përdorni ujë të sigurt dhe lëndë të para të përshtatshme."], "references": [{"name": "WHO • Pesë parimet e sigurisë ushqimore", "url": "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food/"}, {"name": "RASFF • Njoftimet publike", "url": "https://webgate.ec.europa.eu/rasff-window/screen/search"}]}, {"id": "air", "title": "Cilësia e ajrit", "state": "CURRENT_UNVERIFIED", "message": "Nuk ka të dhëna modelore aktuale të konfirmuara në këtë pamje.", "actions": ["Kontrolloni indeksin e ajrit dhe këshillat për zonën tuaj te burimi i autorizuar.", "Ndiqni udhëzimet e autoriteteve dhe këshillat e mjekut, veçanërisht nëse jeni më të ndjeshëm ndaj ndotjes."], "references": [{"name": "EEA • Indeksi europian dhe këshillat", "url": "https://airindex.eea.europa.eu/AQI/"}, {"name": "Open-Meteo • Metoda e të dhënave", "url": "https://open-meteo.com/en/docs/air-quality-api"}], "model_points": 0, "latest_source_utc": null}, {"id": "vaccination", "title": "Vaksinimi", "state": "GENERAL_GUIDANCE", "message": "Të dhënat e këtij sistemi nuk përcaktojnë nevojën individuale për vaksinim.", "actions": ["Informohuni te ISHP dhe mjeku i familjes për rekomandimet kombëtare dhe përshtatshmërinë individuale."], "references": [{"name": "ISHP • Informacioni zyrtar", "url": "https://www.ishp.gov.al/"}, {"name": "ECDC • Masat parandaluese", "url": "https://www.ecdc.europa.eu/en/news-events/protect-yourself-and-others-during-cold-season"}]}];
+const el=id=>document.getElementById(id);
+const stateLabels={CURRENT_UNVERIFIED:"Aktualiteti i pakonfirmuar",REPORT_AVAILABLE:"Buletin i disponueshëm",MODEL_AVAILABLE:"Vlerësime modelore",GENERAL_GUIDANCE:"Këshilla të përgjithshme"};
+const ids=BASELINE.map(c=>c.id);
+const validRefs=new Set(BASELINE.flatMap(c=>c.references.map(r=>r.url)));
+function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function setTheme(theme){document.documentElement.dataset.theme=theme;el("theme").textContent=theme==="light"?"Pamje e errët":"Pamje e çelët";try{localStorage.setItem("lre-health-theme-v3",theme)}catch{}}
+try{setTheme(localStorage.getItem("lre-health-theme-v3")==="risk"?"risk":"light")}catch{setTheme("light")}
+el("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"risk":"light");
+const CITIES={TIRANA:"Tiranë",DURRES:"Durrës",SHKODER:"Shkodër",ELBASAN:"Elbasan",KORCE:"Korçë",VLORE:"Vlorë",FIER:"Fier",BERAT:"Berat",GJIROKASTER:"Gjirokastër",KUKES:"Kukës",PESHKOPI:"Peshkopi",LEZHE:"Lezhë",SARANDE:"Sarandë",PATOS:"Patos",BULQIZE:"Bulqizë"};
+const AQI_CATEGORIES=["GOOD","FAIR","MODERATE","POOR","VERY_POOR","EXTREMELY_POOR"];
+const AQI_LABELS=["E mirë","E kënaqshme","Mesatare","E dobët","Shumë e dobët","Jashtëzakonisht e dobët"];
+const AQI_POLLUTANTS=["PM2.5","PM10","NO2","O3","SO2"];
+let selectedCity="TIRANA",activeAir=null,shownAirFresh=false;
+function airFresh(a,now=Date.now()){
+ const h=Date.parse(a?.model_hour_utc),v=Date.parse(a?.valid_until_utc);
+ return a?.status==="MODEL_AVAILABLE"&&a.method==="PROVIDER_EUROPEAN_AQI_MODEL"&&a.points_configured===15&&Array.isArray(a.rows)&&a.rows.length>0&&a.rows.length<=15&&a.points_valid===a.rows.length&&new Set(a.rows.map(r=>r?.city)).size===a.rows.length&&a.rows.every(r=>Object.hasOwn(CITIES,r?.city))&&Number.isFinite(h)&&h%3600000===0&&v-h===3600000&&h<=now&&now<v;
+}
+function aqiRow(a,city){
+ const r=a?.rows?.find(x=>x.city===city);
+ if(!r||typeof r.aqi!=="number"||!Number.isFinite(r.aqi)||r.aqi<0)return null;
+ const i=[20,40,60,80,100].findIndex(x=>r.aqi<=x),rank=i===-1?5:i;
+ if(r.category!==AQI_CATEGORIES[rank]||!Array.isArray(r.dominant_pollutants)||!r.dominant_pollutants.length||!r.dominant_pollutants.every(x=>AQI_POLLUTANTS.includes(x))||!["general_advice","sensitive_advice"].every(k=>typeof r[k]==="string"&&r[k].length>0&&r[k].length<=300))return null;
+ return {...r,label:AQI_LABELS[rank]};
+}
+function dateLabel(x){const t=Date.parse(x);if(!Number.isFinite(t))return "E panjohur";try{return new Intl.DateTimeFormat("sq-AL",{dateStyle:"medium",timeStyle:"short",hourCycle:"h23",timeZone:"Europe/Tirane"}).format(t)+" (Shqipëri)"}catch{return new Date(t).toISOString()}}
+function fresh(p,now=Date.now()){
+ const a=p?.advisory;
+ if(p?.schema!=="lre-health-public-v2"||a?.schema!=="lre-health-public-advisory-v1"||a.snapshot_current!==true||a.status!=="ADVISORY_READY"||p.master_utc!==a.master_utc||!Array.isArray(a.cards)||a.cards.length!==ids.length||!ids.every(id=>a.cards.some(c=>c?.id===id)))return false;
+ const m=Date.parse(p.master_utc),u=Date.parse(p.utc),v=Date.parse(a.valid_until_utc);
+ return [m,u,v].every(Number.isFinite)&&m<=now+120000&&u<=now+120000&&now-m<=1800000&&now-u<=1800000&&now<v&&v-m<=1800000;
+}
+
+const COLORS=["#50b8b4","#a0ce42","#e6c400","#e45d4e","#a53a45","#8b4aa4"],UNKNOWN="#8998a0";
+const POS={TIRANA:[41.3275,19.8187,10,17],DURRES:[41.3246,19.4565,-14,4],SHKODER:[42.0683,19.5126,-12,-9],ELBASAN:[41.1125,20.0822,13,4],KORCE:[40.6186,20.7808,13,4],VLORE:[40.4661,19.4914,-13,4],FIER:[40.7239,19.556,-13,-8,-6,-7],BERAT:[40.7058,19.9522,14,2],GJIROKASTER:[40.0758,20.1389,13,3],KUKES:[42.0769,20.4216,14,-4],PESHKOPI:[41.6856,20.4281,13,-5],LEZHE:[41.7836,19.6436,-13,4],SARANDE:[39.8756,20.0053,-13,4],PATOS:[40.6833,19.6167,12,11,5,9],BULQIZE:[41.4917,20.2217,13,5]};
+const outline=[[42.66,19.73],[42.53,19.87],[42.49,20.05],[42.36,20.07],[42.26,20.43],[42.14,20.57],[42.01,20.61],[41.92,20.55],[41.83,20.59],[41.72,20.52],[41.59,20.56],[41.46,20.48],[41.29,20.59],[41.10,20.62],[40.89,20.68],[40.80,20.96],[40.60,21.02],[40.45,21.00],[40.30,20.87],[40.17,20.72],[40.09,20.52],[39.98,20.40],[39.73,20.28],[39.65,20.14],[39.72,20.01],[39.87,20.01],[40.02,19.80],[40.13,19.65],[40.25,19.48],[40.36,19.38],[40.48,19.45],[40.60,19.33],[40.78,19.40],[40.94,19.44],[41.09,19.48],[41.20,19.43],[41.35,19.45],[41.40,19.58],[41.54,19.54],[41.75,19.60],[41.88,19.38],[42.01,19.36],[42.18,19.42],[42.32,19.48],[42.45,19.56]];
+const project=(lat,lon)=>[151+(lon-19.25)*83,15+(42.7-lat)*113];
+const MAP_LABELS={SHKODER:["left",85],LEZHE:["left",118],DURRES:["left",169],FIER:["left",221],PATOS:["left",247],VLORE:["left",278],SARANDE:["left",338],KUKES:["right",76],PESHKOPI:["right",117],BULQIZE:["right",146],TIRANA:["right",175],ELBASAN:["right",204],BERAT:["right",237],KORCE:["right",267],GJIROKASTER:["right",320]};
+const svgNS="http://www.w3.org/2000/svg";
+function svg(tag,attrs,txt){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;return e}
+el("land").setAttribute("d",outline.map((p,i)=>(i?"L":"M")+project(...p).join(" ")).join(" ")+" Z");
+const rank=r=>r?AQI_CATEGORIES.indexOf(r.category):-1;
+const color=r=>r?COLORS[rank(r)]:UNKNOWN;
+function getRow(city){return airFresh(activeAir)?aqiRow(activeAir,city):null}
+function dotcolor(v){const s=element("span",undefined,"swatch");s.style.background=v;return s}
+function selectCity(city){if(!Object.hasOwn(CITIES,city))return;selectedCity=city;el("aqi-city").value=city;renderCity();markSelected()}
+const markerMap={},buttonMap={};
+function markSelected(){for(const k of Object.keys(CITIES)){markerMap[k]?.classList.toggle("selected",k===selectedCity);markerMap[k]?.setAttribute("aria-pressed",String(k===selectedCity));buttonMap[k]?.setAttribute("aria-pressed",String(k===selectedCity))}}
+for(const [id,name] of Object.entries(CITIES)){const o=element("option",name);o.value=id;el("aqi-city").append(o)}
+el("aqi-city").onchange=e=>selectCity(e.target.value);
+for(let i=0;i<6;i++){const x=element("span");x.append(dotcolor(COLORS[i]),document.createTextNode(AQI_LABELS[i]));el("legend").append(x)}
+{const x=element("span");x.append(dotcolor(UNKNOWN),document.createTextNode("Pa të dhëna"));el("legend").append(x)}
+
+function renderMap(){
+ const dots=el("dots");dots.replaceChildren();
+ for(const [city,name] of Object.entries(CITIES)){
+  const r=getRow(city),[lat,lon]=POS[city],[px,py]=project(lat,lon),[side,ly]=MAP_LABELS[city],left=side==="left";
+  const nameX=left?11:310,pillX=left?111:407,pillW=30,edge=left?141:304;
+  const g=svg("g",{class:"map-dot",role:"button",tabindex:"0","aria-label":name+": "+(r?"AQI "+r.aqi+", "+r.label:"pa AQI aktual")});
+  g.append(svg("title",{},name+": "+(r?"AQI "+r.aqi+" · "+r.label:"Pa të dhëna")));
+  // Geographic dot remains at the original approximate coordinate. Leader labels avoid collisions.
+  g.append(svg("path",{d:"M "+px+" "+py+" L "+(left?146:299)+" "+ly+" H "+edge,fill:"none",stroke:"var(--muted)","stroke-width":1,"stroke-opacity":.65,class:"map-leader"}));
+  g.append(svg("circle",{cx:px,cy:py,r:5.5,fill:color(r),class:"map-point"}));
+  g.append(svg("rect",{x:nameX-4,y:ly-12,width:left?138:135,height:24,rx:5,fill:"var(--panel)","fill-opacity":.88,stroke:"transparent",class:"map-callout"}));
+  g.append(svg("text",{x:nameX,y:ly+4,class:"map-city-name"},name));
+  g.append(svg("rect",{x:pillX,y:ly-9,width:pillW,height:18,rx:5,fill:color(r),class:"map-value-bg"}));
+  const raw=r?String(r.aqi):"—";
+  const compact=r&&raw.length>4?r.aqi.toPrecision(3):raw;
+  g.append(svg("text",{x:pillX+pillW/2,y:ly+4,"text-anchor":"middle",fill:r&&rank(r)<3?"#173344":"#fff",class:"map-aqi-value","font-size":compact.length>4?9:13},compact));
+  g.onclick=()=>selectCity(city);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCity(city)}};dots.append(g);markerMap[city]=g;
+ }
+ markSelected();
+}
+function renderComparison(){
+ const rows=Object.entries(CITIES).map(([city,name])=>({city,name,row:getRow(city)}));
+ const valid=rows.filter(r=>r.row!==null);
+ const max=valid.length?Math.max(...valid.map(r=>r.row.aqi)):0;
+ const min=valid.length?Math.min(...valid.map(r=>r.row.aqi)):0;
+ const ceilingCandidate=Math.ceil((max+10)/20)*20;
+ const bound=Math.max(120,Number.isFinite(ceilingCandidate)?ceilingCandidate:max);
+ const chart=el("citygrid");chart.replaceChildren();
+ el("compare-meta").textContent=valid.length?valid.length+"/15 qytete · Intervali AQI: "+min+"–"+max+" · Sa më i lartë AQI, aq më e dobët cilësia e ajrit.":"AQI aktual i padisponueshëm. Nuk paraqiten pika ose vlera zero të sajuara.";
+ const W=1060,H=310,L=51,R=854,T=26,B=236;
+ const x=i=>L+22+(R-L-44)*i/(rows.length-1);
+ const y=v=>B-(v/bound)*(B-T);
+ const graph=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Grafiku XY. Boshti X: qytetet. Boshti Y: indeksi modelor AQI. Vijat horizontale ndajnë kategoritë."});
+ const edges=[0,20,40,60,80,100,bound];
+ for(let k=0;k<6;k++){
+  const upper=edges[k+1],lower=edges[k];
+  graph.append(svg("rect",{x:L,y:y(upper),width:R-L,height:y(lower)-y(upper),fill:COLORS[k],opacity:.15}));
+  // Category labels use legend below when bands are very compressed by unusually large values.
+  if(y(lower)-y(upper)>=17)graph.append(svg("text",{x:R+10,y:(y(lower)+y(upper))/2+4,class:"xy-band-label"},AQI_LABELS[k]));
+ }
+ for(const tick of [0,20,40,60,80,100,bound]){
+  const yy=y(tick);
+  graph.append(svg("line",{x1:L,y1:yy,x2:R,y2:yy,stroke:"var(--muted)","stroke-opacity":tick===0?.8:.60,"stroke-width":tick===0?1.2:1,"stroke-dasharray":tick===0?"none":"4 4"}));
+  if(bound<=240||tick===0||tick===bound)graph.append(svg("text",{x:L-8,y:yy+4,"text-anchor":"end",class:"xy-tick"},String(tick)));
+ }
+ graph.append(svg("line",{x1:L,y1:T,x2:L,y2:B,stroke:"var(--muted)","stroke-width":1.2}));
+ graph.append(svg("text",{x:14,y:12,class:"xy-tick","font-weight":"700"},"AQI"));
+ let path="",connect=false;
+ for(let i=0;i<rows.length;i++){
+  const r=rows[i].row;
+  if(!r){connect=false;continue}
+  path+=(connect?" L":" M")+x(i)+" "+y(r.aqi);connect=true;
+ }
+ if(path)graph.append(svg("path",{d:path,class:"xy-line"}));
+ rows.forEach(({city,name,row:r},i)=>{
+  const xx=x(i),yy=r?y(r.aqi):B+9;
+  const g=svg("g",{class:"xy-hit",tabindex:"0",role:"button","aria-label":name+": "+(r?"AQI "+r.aqi+", "+r.label:"pa të dhëna aktuale")});
+  g.append(svg("title",{},name+" — "+(r?"AQI "+r.aqi+" · "+r.label:"Pa të dhëna")));
+  if(r){
+   g.append(svg("circle",{cx:xx,cy:yy,r:6,fill:color(r),stroke:"var(--panel)","stroke-width":1.8,class:"xy-point"}));
+   g.append(svg("text",{x:xx,y:yy-10,class:"xy-value","text-anchor":"middle"},String(r.aqi)));
+  }else{
+   g.append(svg("text",{x:xx,y:yy-12,class:"xy-tick","text-anchor":"middle"},"—"));
+  }
+  g.append(svg("rect",{x:xx-18,y:Math.max(T,yy-20),width:36,height:r?Math.min(40,B-yy+26):32,fill:"transparent"}));
+  g.append(svg("text",{x:xx+3,y:B+19,class:"xy-city","text-anchor":"end",transform:"rotate(-42 "+(xx+3)+" "+(B+19)+")"},name));
+  const choose=()=>{selectCity(city);el("aqi-city").focus?.({preventScroll:true});el("aqi-city").scrollIntoView?.({block:"center",behavior:"auto"})};
+  g.onclick=choose;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}};
+  graph.append(g);buttonMap[city]=g;
+ });
+ chart.append(graph);
+ markSelected();
+}
+
+
+function renderCity(){
+ const out=el("city-result"),r=getRow(selectedCity);out.replaceChildren();
+ const result=element("div",undefined,"city-status");
+ const heading=element("div",undefined,"city-status-heading");
+ heading.append(dotcolor(color(r)),element("strong",CITIES[selectedCity]+" · "+(r?r.label:"AQI i padisponueshëm")));
+ result.append(heading);
+ if(r)result.append(element("p","Ndotësi dominues: "+r.dominant_pollutants.join(", "),"mini"));
+ out.append(result);
+ if(!r){out.append(element("p","Pa të dhëna aktuale. Kontrolloni burimin zyrtar për situatën.","no-data"));return}
+ for(const [cls,title,tip] of [["","Për popullsinë e përgjithshme",r.general_advice],["sensitive","Për grupet e ndjeshme",r.sensitive_advice]]){const box=element("div",undefined,"advice-box "+cls);box.append(element("h3",title),element("p",tip));out.append(box)}
+ out.append(element("p","Grupet e ndjeshme përfshijnë persona me probleme respiratore dhe të rritur me sëmundje zemre.","model-label"));
+}
+function renderSummary(){
+ const rows=Object.keys(CITIES).map(getRow),valid=rows.filter(Boolean),counts=Array(7).fill(0);
+ for(const r of rows)counts[r?rank(r):6]++;
+ el("coverage").textContent=valid.length+"/15 qytete me AQI";
+ el("airtime").textContent=valid.length?"Ora e modelit: "+dateLabel(activeAir.model_hour_utc)+" · e vlefshme deri "+dateLabel(activeAir.valid_until_utc):"AQI modelor aktual i padisponueshëm";
+ const box=el("summary");box.replaceChildren();const head=element("div",undefined,"summary-head");head.append(element("strong","Shpërndarja sipas kategorisë"),element("span",valid.length?valid.filter(r=>rank(r)>=2).length+" qytete: mesatare ose më e dobët":"Nuk mund të vlerësohet gjendja aktuale","muted"));box.append(head);
+ const bar=element("div",undefined,"stackbar");bar.setAttribute("aria-hidden","true");const labels=element("div",undefined,"counts");for(let i=0;i<7;i++){if(!counts[i])continue;const c=i===6?UNKNOWN:COLORS[i],seg=element("div");seg.style.width=100*counts[i]/15+"%";seg.style.background=c;bar.append(seg);const x=element("span");x.append(dotcolor(c),document.createTextNode(" "),element("b",String(counts[i])),document.createTextNode(" "+(AQI_LABELS[i]||"pa të dhëna")));labels.append(x)}box.append(bar,labels);
+ if(valid.length)box.append(element("p","Klasifikim për pikat e vlefshme, jo vlerësim kombëtar i rrezikut shëndetësor.","mini"));
+}
+const DIAGRAMS={
+ respiratory:`<svg class="diagram" viewBox="0 0 300 155" role="img" aria-label="Parandalimi i përhapjes: mbuloni kollën, lani duart dhe ajrosni."><g class="shape"><circle cx="50" cy="32" r="13"/><path d="M30 90V70Q30 52 50 52Q69 52 73 72L88 53L98 61L78 90M50 57L60 74L72 63"/><path class="dash" d="M89 38H126"/><path d="M128 30L143 40L128 50Z" fill="var(--accent)"/><path d="M160 33V90M160 43H203V90H160Z M181 43V90 M165 58L192 70M161 74L192 85"/><path class="dash" d="M205 54H260M205 73H250"/><path d="M252 49L260 54L252 59M242 68L250 73L242 78"/></g><text x="52" y="113" text-anchor="middle">Mbuloni kollën</text><text x="184" y="113" text-anchor="middle">Ajrosni</text><text x="150" y="137" text-anchor="middle">Kur kushtet e jashtme e lejojnë</text></svg>`,
+ food:`<svg class="diagram" viewBox="0 0 300 155" role="img" aria-label="Mbani ushqimet e pagatuara të ndara nga ato të gatuara."><g class="shape"><rect x="17" y="20" width="108" height="78" rx="8"/><path d="M39 61c-9-15 16-22 21-8l9 9 11-11c7-5 12 2 7 7l-12 13 5 6c5 7-3 11-8 6l-8-8c-15 10-29 0-25-14Z"/><rect x="175" y="20" width="108" height="78" rx="8"/><circle cx="229" cy="61" r="26"/><circle cx="229" cy="61" r="19"/><path d="M215 61l9 9 17-21"/><path d="M134 50L166 78M166 50L134 78" stroke="#bb4650" stroke-width="4"/></g><text x="71" y="115" text-anchor="middle">Të pagatuara</text><text x="229" y="115" text-anchor="middle">Të gatuara</text><text x="150" y="139" text-anchor="middle">Mbajini të ndara</text></svg>`,
+ vaccination:`<svg class="diagram" viewBox="0 0 300 155" role="img" aria-label="Informacion për vaksinimin: kontrolloni rekomandimet zyrtare dhe këshillohuni me mjekun."><g class="shape"><rect x="24" y="23" width="69" height="70" rx="7"/><path d="M36 43H79M36 57H79M36 71H66M105 59H140M132 51L140 59L132 67" class="dash"/><path d="M194 23L239 40V58C239 79 218 94 194 101C170 94 151 79 151 58V40Z"/><path d="M182 58H206M194 46V70"/></g><text x="59" y="118" text-anchor="middle">ISHP</text><text x="194" y="118" text-anchor="middle">Mjeku i familjes</text><text x="150" y="141" text-anchor="middle">Informohu për rekomandimet</text></svg>`};
+function renderCards(cards){
+ const out=el("cards");out.replaceChildren();
+ for(const base of BASELINE.filter(c=>c.id!=="air")){
+  const c=cards.find(x=>x?.id===base.id)||base;
+  const card=element("article",undefined,"edu");card.id=base.id;card.append(element("h3",base.title));
+  const state=Object.hasOwn(stateLabels,c.state)?c.state:"CURRENT_UNVERIFIED";card.append(element("span",stateLabels[state],"state "+(state==="CURRENT_UNVERIFIED"?"":"info")));
+  // Constant authored SVG only; no HTML from network.
+  const holder=document.createElement("div");holder.innerHTML=DIAGRAMS[base.id];card.append(holder.firstElementChild);
+  card.append(element("p",typeof c.message==="string"?c.message:base.message,"message"));
+  const tips=element("ul",undefined,"tips");for(const tip of base.actions)tips.append(element("li",tip));card.append(tips);
+  const refs=element("div",undefined,"refs");for(const r of base.references){if(validRefs.has(r.url)){const a=element("a",r.name);a.href=r.url;refs.append(a)}}card.append(refs);out.append(card)
+ }
+}
+let current=null,failed=false,busy=false,shownFresh=false;
+function show(){
+ const ok=fresh(current);shownFresh=ok;
+ activeAir=ok&&airFresh(current.advisory.air_index)?current.advisory.air_index:null;shownAirFresh=!!activeAir;
+ el("headline").textContent=ok?"Alarmet zyrtare: të paverifikuara":"Të dhënat aktuale: të pakonfirmuara";
+ el("description").textContent=ok?"Këshillat janë të disponueshme; nuk është kryer klasifikim i përgjithshëm i rrezikut. Mungesa e njoftimit nuk nënkupton mungesë rreziku.":failed?"Publikimi nuk mund të lexohet. Ndiqni burimet zyrtare; këshillat e përgjithshme mbeten të disponueshme.":"Publikimi i fundit nuk është aktual. Ndiqni burimet zyrtare; këshillat e përgjithshme mbeten të disponueshme.";
+ el("updated").textContent=current?.master_utc?"Publikimi i fundit: "+dateLabel(current.master_utc):"Nuk ka publikim të verifikuar";
+ el("aqi-city").value=selectedCity;renderMap();renderCity();renderSummary();renderComparison();renderCards(ok?current.advisory.cards:BASELINE)
+}
+async function refresh(){
+ if(busy)return;busy=true;el("refresh").disabled=true;
+ try{const r=await fetch("snapshot.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP");current=await r.json();failed=false}
+ catch{current=null;failed=true}
+ finally{busy=false;el("refresh").disabled=false;show()}
+}
+el("refresh").onclick=refresh;show();refresh();
+setInterval(refresh,60000);setInterval(()=>{if((shownFresh&&!fresh(current))||(shownAirFresh&&!airFresh(activeAir)))show()},5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){show();refresh()}});
+</script></body></html>
